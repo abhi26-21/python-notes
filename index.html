@@ -1,0 +1,4007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Python & Programming Concepts – Levelled Notes</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      background: #f5f5f7;
+      color: #1f2933;
+    }
+
+    .layout {
+      display: flex;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: 320px;
+      background: #0f172a;
+      color: #e5e7eb;
+      overflow-y: auto;
+      padding: 16px 12px 24px;
+    }
+
+    .sidebar h1 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .sidebar p.brand {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-bottom: 16px;
+    }
+
+    .track-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93c5fd;
+      margin: 14px 8px 6px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      padding-top: 10px;
+    }
+
+    .group-label {
+      font-size: 0.8rem;
+      color: #cbd5f5;
+      margin: 6px 8px 4px;
+      opacity: 0.8;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: #e5e7eb;
+      padding: 6px 8px;
+      margin-bottom: 2px;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.15s, transform 0.05s;
+    }
+
+    .nav-btn span.code {
+      opacity: 0.7;
+      font-size: 0.7rem;
+      margin-right: 4px;
+    }
+
+    .nav-btn:hover {
+      background: rgba(148, 163, 184, 0.25);
+      transform: translateX(1px);
+    }
+
+    .nav-btn.active {
+      background: #1d4ed8;
+    }
+
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 24px 24px;
+    }
+
+    .concept {
+      display: none;
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px 22px 22px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09);
+      border: 1px solid #e5e7eb;
+    }
+
+    .concept.active {
+      display: block;
+    }
+
+    .concept h2 {
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+
+    .concept .meta {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-bottom: 12px;
+    }
+
+    .concept h3 {
+      font-size: 0.95rem;
+      margin-top: 12px;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+
+    .concept p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+
+    .tagline {
+      font-size: 0.82rem;
+      color: #4b5563;
+      margin-bottom: 8px;
+    }
+
+    pre {
+      background: #0b1120;
+      color: #e5e7eb;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin: 6px 0 10px;
+      font-size: 0.8rem;
+      overflow-x: auto;
+    }
+
+    code {
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+    }
+
+    ul {
+      font-size: 0.9rem;
+      margin-left: 18px;
+      margin-bottom: 6px;
+    }
+
+    ul li {
+      margin-bottom: 2px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+      margin-top: 4px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: #374151;
+    }
+
+    .example-box {
+      border-radius: 10px;
+      border: 1px dashed #d1d5db;
+      padding: 8px 10px;
+      background: #f9fafb;
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+
+    .example-box strong {
+      font-size: 0.85rem;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .breadcrumb {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        flex-direction: column;
+        height: auto;
+      }
+
+      .sidebar {
+        width: 100%;
+        max-height: 40vh;
+      }
+
+      .main {
+        padding: 12px;
+      }
+
+      .concept {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>Python & Programming Notes</h1>
+      <p class="brand">Level-based roadmap with real-world examples.</p>
+
+      <!-- Track 1: Programming Constructs -->
+      <div class="track">
+        <div class="track-title">Track 1 · Programming Constructs</div>
+
+        <div class="group-label">Level 1 · Variables, Datatypes & Operators</div>
+        <button class="nav-btn active" data-target="pc-vars-intro">
+          <span><span class="code">1.1</span>Intro to Variables & Datatypes</span>
+        </button>
+        <button class="nav-btn" data-target="pc-arith">
+          <span><span class="code">1.2</span>Arithmetic Operators</span>
+        </button>
+        <button class="nav-btn" data-target="pc-rel">
+          <span><span class="code">1.3</span>Relational Operators</span>
+        </button>
+        <button class="nav-btn" data-target="pc-log">
+          <span><span class="code">1.4</span>Logical Operators</span>
+        </button>
+        <button class="nav-btn" data-target="pc-precedence">
+          <span><span class="code">1.5</span>Operator Precedence</span>
+        </button>
+
+        <div class="group-label">Level 2 · Control Flow</div>
+        <button class="nav-btn" data-target="pc-cond">
+          <span><span class="code">2.1</span>Conditional Statements</span>
+        </button>
+        <button class="nav-btn" data-target="pc-nested-cond">
+          <span><span class="code">2.2</span>Nested Conditionals</span>
+        </button>
+        <button class="nav-btn" data-target="pc-loops">
+          <span><span class="code">2.3</span>Loops – Basics</span>
+        </button>
+        <button class="nav-btn" data-target="pc-loops-cond">
+          <span><span class="code">2.4</span>Loops with Conditions</span>
+        </button>
+        <button class="nav-btn" data-target="pc-nested-loops">
+          <span><span class="code">2.5</span>Nested Loops</span>
+        </button>
+        <button class="nav-btn" data-target="pc-loop-concepts">
+          <span><span class="code">2.6</span>Looping Concepts</span>
+        </button>
+        <button class="nav-btn" data-target="pc-break">
+          <span><span class="code">2.7</span>Breaking out of Loops</span>
+        </button>
+        <button class="nav-btn" data-target="pc-infinite">
+          <span><span class="code">2.8</span>Infinite Loops</span>
+        </button>
+
+        <div class="group-label">Level 3 · Functions & Arrays</div>
+        <button class="nav-btn" data-target="pc-fn-intro">
+          <span><span class="code">3.1</span>Intro to Functions</span>
+        </button>
+        <button class="nav-btn" data-target="pc-fn-nested">
+          <span><span class="code">3.2</span>Nested Function Calls</span>
+        </button>
+        <button class="nav-btn" data-target="pc-arr-define">
+          <span><span class="code">3.3</span>Defining Arrays</span>
+        </button>
+        <button class="nav-btn" data-target="pc-arr-access">
+          <span><span class="code">3.4</span>Access & Update Arrays</span>
+        </button>
+        <button class="nav-btn" data-target="pc-arr-2d">
+          <span><span class="code">3.5</span>Two-Dimensional Arrays</span>
+        </button>
+      </div>
+
+      <!-- Track 2: Python & OOP -->
+      <div class="track">
+        <div class="track-title">Track 2 · Python & OOP</div>
+
+        <div class="group-label">Level 4 · Getting Started with Python</div>
+        <button class="nav-btn" data-target="py-basics-ops">
+          <span><span class="code">4.1</span>Ops, Datatypes & Variables</span>
+        </button>
+        <button class="nav-btn" data-target="py-strings">
+          <span><span class="code">4.2</span>Strings</span>
+        </button>
+        <button class="nav-btn" data-target="py-cond">
+          <span><span class="code">4.3</span>Conditionals in Python</span>
+        </button>
+        <button class="nav-btn" data-target="py-lists">
+          <span><span class="code">4.4</span>Lists</span>
+        </button>
+        <button class="nav-btn" data-target="py-loops">
+          <span><span class="code">4.5</span>Loops in Python</span>
+        </button>
+
+        <div class="group-label">Level 5 · Functions, Methods & Data Structures</div>
+        <button class="nav-btn" data-target="py-str-methods">
+          <span><span class="code">5.1</span>String Methods</span>
+        </button>
+        <button class="nav-btn" data-target="py-list-methods">
+          <span><span class="code">5.2</span>List Methods</span>
+        </button>
+        <button class="nav-btn" data-target="py-list-comp">
+          <span><span class="code">5.3</span>List Comprehensions</span>
+        </button>
+        <button class="nav-btn" data-target="py-tuples">
+          <span><span class="code">5.4</span>Tuples & Sequences</span>
+        </button>
+        <button class="nav-btn" data-target="py-sets">
+          <span><span class="code">5.5</span>Sets</span>
+        </button>
+        <button class="nav-btn" data-target="py-dicts">
+          <span><span class="code">5.6</span>Dictionaries</span>
+        </button>
+
+        <div class="group-label">Level 6 · Imports, Modules & Packages</div>
+        <button class="nav-btn" data-target="py-modules">
+          <span><span class="code">6.1</span>Modules & Packages</span>
+        </button>
+        <button class="nav-btn" data-target="py-datetime">
+          <span><span class="code">6.2</span>Dates & Times</span>
+        </button>
+        <button class="nav-btn" data-target="py-os">
+          <span><span class="code">6.3</span>OS & File System</span>
+        </button>
+        <button class="nav-btn" data-target="py-third-party">
+          <span><span class="code">6.4</span>Third-party Packages</span>
+        </button>
+        <button class="nav-btn" data-target="py-requests">
+          <span><span class="code">6.5</span>Requests & BeautifulSoup</span>
+        </button>
+        <button class="nav-btn" data-target="py-jupyter">
+          <span><span class="code">6.6</span>IPython & Jupyter</span>
+        </button>
+
+        <div class="group-label">Level 7 · OOP Concepts</div>
+        <button class="nav-btn" data-target="oop-model">
+          <span><span class="code">7.1</span>Modelling Real-World Objects</span>
+        </button>
+        <button class="nav-btn" data-target="oop-abstraction">
+          <span><span class="code">7.2</span>Abstraction</span>
+        </button>
+        <button class="nav-btn" data-target="oop-polymorphism">
+          <span><span class="code">7.3</span>Polymorphism</span>
+        </button>
+        <button class="nav-btn" data-target="oop-encap">
+          <span><span class="code">7.4</span>Encapsulation</span>
+        </button>
+        <button class="nav-btn" data-target="oop-inherit">
+          <span><span class="code">7.5</span>Inheritance</span>
+        </button>
+
+        <div class="group-label">Level 8 · OOP with Python</div>
+        <button class="nav-btn" data-target="py-classes">
+          <span><span class="code">8.1</span>Classes & Objects</span>
+        </button>
+        <button class="nav-btn" data-target="py-attr-methods">
+          <span><span class="code">8.2</span>Attributes & Methods</span>
+        </button>
+        <button class="nav-btn" data-target="py-errors">
+          <span><span class="code">8.3</span>Errors & Exceptions</span>
+        </button>
+        <button class="nav-btn" data-target="py-abstract">
+          <span><span class="code">8.4</span>Abstract Classes & Methods</span>
+        </button>
+        <button class="nav-btn" data-target="py-magic">
+          <span><span class="code">8.5</span>Magic Methods</span>
+        </button>
+
+        <div class="group-label">Level 9 · Selected Topics in Python</div>
+        <button class="nav-btn" data-target="py-iterators">
+          <span><span class="code">9.1</span>Iterators & Generators</span>
+        </button>
+        <button class="nav-btn" data-target="py-clean-code">
+          <span><span class="code">9.2</span>Writing Clean Python Code</span>
+        </button>
+        <button class="nav-btn" data-target="py-scope">
+          <span><span class="code">9.3</span>Local & Global Variables</span>
+        </button>
+        <button class="nav-btn" data-target="py-cli">
+          <span><span class="code">9.4</span>Command Line Applications</span>
+        </button>
+        <button class="nav-btn" data-target="py-decorators">
+          <span><span class="code">9.5</span>Decorators & HOFs</span>
+        </button>
+        <button class="nav-btn" data-target="py-type-hint">
+          <span><span class="code">9.6</span>Type Hinting</span>
+        </button>
+        <button class="nav-btn" data-target="py-context">
+          <span><span class="code">9.7</span>Context Managers</span>
+        </button>
+        <button class="nav-btn" data-target="py-venv">
+          <span><span class="code">9.8</span>Virtual Environments</span>
+        </button>
+
+        <div class="group-label">Level 10 · Course Project</div>
+        <button class="nav-btn" data-target="proj-dragons">
+          <span><span class="code">10.1</span>Dragons vs Terminators Project</span>
+        </button>
+      </div>
+    </aside>
+
+   <main class="main">
+    <article id="pc-vars-intro" class="concept active">
+        <div class="breadcrumb">Track 1 · Level 1 · 1.1</div>
+        <h2>✨ Introduction to Variables & Datatypes</h2>
+        <p class="tagline">Variables are named storage locations that hold data values. Datatypes define the nature and allowed operations on that data.</p>
+
+        <div class="badge-row">
+            <span class="badge">Beginner</span>
+            <span class="badge">Core Concept</span>
+            <span class="badge">Used Everywhere</span>
+        </div>
+        
+        ---
+
+        <h3>What is a Variable? 🧠</h3>
+        <p>
+            A <strong>variable</strong> is essentially a symbolic name for a physical storage location in the computer's memory. When you declare a variable, you are reserving space in memory, and the variable name is the label used to access that space. This allows you to store, retrieve, and change data throughout your program's execution.
+        </p>
+
+        <h4>Pseudocode Example: Declaration and Assignment</h4>
+        <pre><code>
+// Pseudocode
+// Declaration: variable name = value
+marks = 75 
+student_name = "Abhiram"
+is_pass = true
+
+// Reassignment (changing the value)
+marks = marks + 5 // marks is now 80
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world analogy:</strong><br />
+            - Think of your phone contacts. The **name** “Mom” is the **variable**. 
+            - The actual phone number saved under that name is the **value**. 
+            If the number changes, you just update the contact instead of memorising digits again.
+        </div>
+        
+        ---
+
+        <h3>Common Datatypes 🧩</h3>
+        <p>
+            The **datatype** defines the type of data a variable can hold (e.g., whether it's a number, text, or a true/false value). Knowing the datatype is crucial because it tells the computer how to interpret the stored bits and what operations (like addition vs. concatenation) are valid.
+        </p>
+        <ul>
+            <li><strong>Integer</strong> (int) – whole numbers without a decimal component. *e.g.,* <code>-5, 0, 42</code>. Used for counting or indexing.</li>
+            <li><strong>Floating point</strong> (float) – numbers with a decimal part or in exponential form. *e.g.,* <code>3.14, 1.0, -0.001</code>. Used for precise measurements or currency.</li>
+            <li><strong>Character</strong> (char) – a single symbol. *e.g.,* <code>'A'</code>, <code>'$'</code>.</li>
+            <li><strong>String</strong> – a sequence of characters (text), usually enclosed in quotes. *e.g.,* <code>"SIMATS"</code>, <code>"Hello World"</code>.</li>
+            <li><strong>Boolean</strong> (bool) – represents logical values, either <code>true</code> or <code>false</code>. Used for conditional logic and control flow.</li>
+        </ul>
+
+        <div class="example-box">
+            <strong>Python Example – Determining Datatypes:</strong>
+            <pre><code>
+# In Python, you don't explicitly declare the type
+product_id = 4518       # Integer (int)
+product_price = 499.99  # Floating point (float)
+product_name = "Laptop Bag" # String (str)
+is_in_stock = True      # Boolean (bool)
+
+print(type(product_id))    # Output: &lt;class 'int'&gt;
+            </code></pre>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (1.1)</h3>
+        <ol>
+            <li>What is the fundamental difference between a **variable** and a **datatype**?</li>
+            <li>Why would you choose a **float** over an **integer** to store the value of a car's speed?</li>
+            <li>Write a pseudocode line to declare a variable named `is_raining` and assign it the value used for conditional checks.</li>
+        </ol>
+    </article>
+
+    <article id="pc-arith" class="concept">
+        <div class="breadcrumb">Track 1 · Level 1 · 1.2</div>
+        <h2>➗ Arithmetic Operators</h2>
+        <p class="tagline">Arithmetic operators perform basic mathematical operations on numeric operands (variables or values).</p>
+
+        <div class="badge-row">
+            <span class="badge">Calculation</span>
+            <span class="badge">Numeric Data</span>
+            <span class="badge">Modulo</span>
+        </div>
+
+        ---
+
+        <h3>Common Arithmetic Operators and Purpose</h3>
+        <p>These operators are essential for any numerical processing, from calculating complex physics to generating simple billing totals.</p>
+        <ul>
+            <li><code>+</code> &nbsp;&nbsp;**Addition:** Sums two operands. *e.g.,* $5 + 3 = 8$.</li>
+            <li><code>-</code> &nbsp;&nbsp;**Subtraction:** Finds the difference between two operands. *e.g.,* $10 - 4 = 6$.</li>
+            <li><code>*</code> &nbsp;&nbsp;**Multiplication:** Multiplies two operands. *e.g.,* $6 * 2 = 12$.</li>
+            <li><code>/</code> &nbsp;&nbsp;**Division:** Divides the left operand by the right. The result is typically a **float**. *e.g.,* $10 / 3 = 3.333...$</li>
+            <li><code>%</code> &nbsp;&nbsp;**Modulo:** Returns the **remainder** of the division. *e.g.,* $10 \% 3 = 1$ (since $10 = 3 \times 3 + 1$).</li>
+            <li><code>**</code> &nbsp;**Exponentiation:** Raises the left operand to the power of the right. (Common in Python). *e.g.,* $2 ** 3 = 8$.</li>
+        </ul>
+
+        <h4>Python Code Example: Modulo and Division</h4>
+        <pre><code>
+# Calculating a final bill
+price = 150
+quantity = 4
+tax_rate = 0.05 # 5%
+
+subtotal = price * quantity
+tax = subtotal * tax_rate
+total = subtotal + tax
+print("Final Total:", total) # Output: Final Total: 630.0
+
+# Using Modulo to check for even numbers (remainder is 0)
+number = 17
+is_even = (number % 2 == 0)
+print("Is 17 even?", is_even) # Output: Is 17 even? False
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Scheduling & Time:</strong>
+            <p>If you have a total of 75 minutes of class and each slot is 60 minutes:</p>
+            <ul>
+                <li><code>hours = 75 // 60</code> (Integer division, results in 1 hour)</li>
+                <li><code>remaining_minutes = 75 % 60</code> (Modulo, results in 15 minutes)</li>
+            </ul>
+            <p>Arithmetic operators allow you to cleanly separate units like hours and minutes.</p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (1.2)</h3>
+        <ol>
+            <li>What is the result of the expression `15 / 4` versus the result of `15 % 4`? Explain the difference.</li>
+            <li>Which operator would you use to find the cube of a number `x` in Python (i.e., $x^3$)?</li>
+            <li>If a variable `count` is currently 10, write a line of pseudocode that uses an arithmetic operator to increase its value by 1.</li>
+        </ol>
+    </article>
+
+    <article id="pc-rel" class="concept">
+        <div class="breadcrumb">Track 1 · Level 1 · 1.3</div>
+        <h2>⚖️ Relational Operators</h2>
+        <p class="tagline">Relational operators compare two values (operands) and always return a **Boolean** result (True or False).</p>
+
+        <div class="badge-row">
+            <span class="badge">Comparison</span>
+            <span class="badge">Boolean Output</span>
+            <span class="badge">Conditional Logic</span>
+        </div>
+        
+        ---
+
+        <h3>List of Relational Operators</h3>
+        <p>These comparisons form the backbone of a program's ability to make decisions.</p>
+        <ul>
+            <li><code>==</code> &nbsp;**Equal to:** Checks if the values of two operands are equal. *e.g.,* $5 == 5$ is True.</li>
+            <li><code>!=</code> &nbsp;**Not equal to:** Checks if the values are not equal. *e.g.,* $5 != 10$ is True.</li>
+            <li><code>&gt;</code> &nbsp;**Greater than:** Checks if the left operand is greater than the right. *e.g.,* $10 > 5$ is True.</li>
+            <li><code>&lt;</code> &nbsp;**Less than:** Checks if the left operand is less than the right. *e.g.,* $10 < 5$ is False.</li>
+            <li><code>&gt;=</code> &nbsp;**Greater than or equal to:** *e.g.,* $18 >= 18$ is True.</li>
+            <li><code>&lt;=</code> &nbsp;**Less than or equal to:** *e.g.,* $18 <= 17$ is False.</li>
+        </ul>
+
+        <h4>Python Code Example: Comparison</h4>
+        <pre><code>
+current_speed = 75
+speed_limit = 80
+is_over_limit = current_speed > speed_limit
+print("Is the driver speeding?", is_over_limit) # Output: False
+
+age = 16
+is_eligible = age >= 18
+print("Is the person eligible to drive?", is_eligible) # Output: False
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Exam result portal:</strong>
+            <ul>
+                <li>`if marks >= 40` → The relational operator `>=` checks the **Pass** condition.</li>
+                <li>`if student_ID == "22EC123"` → The relational operator `==` checks if the correct student is logged in.</li>
+            </ul>
+            The portal is comparing numbers and strings using relational operators to determine the next action.
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (1.3)</h3>
+        <ol>
+            <li>What is the output (True or False) of the comparison `"apple" == "Apple"` in most programming languages? Why?</li>
+            <li>Explain why you should use `==` for checking equality instead of `=` in a conditional statement.</li>
+            <li>Write a pseudocode expression that checks if a variable `temperature` is exactly 30 degrees Celsius.</li>
+        </ol>
+    </article>
+
+    <article id="pc-log" class="concept">
+        <div class="breadcrumb">Track 1 · Level 1 · 1.4</div>
+        <h2>🧠 Logical Operators</h2>
+        <p class="tagline">Logical operators combine the results of two or more relational expressions to create complex conditions.</p>
+        
+
+[Image of AND OR NOT logic gates truth table]
+
+
+        <div class="badge-row">
+            <span class="badge">AND (&&)</span>
+            <span class="badge">OR (||)</span>
+            <span class="badge">NOT (!)</span>
+        </div>
+
+        ---
+
+        <h3>AND, OR, NOT Logic</h3>
+        <p>These operators manipulate Boolean values to determine the final flow of the program.</p>
+        <ul>
+            <li>**AND (e.g., `and` or `&&`):** The result is only **True** if **all** combined conditions are True. (Like a strict check)</li>
+            <li>**OR (e.g., `or` or `||`):** The result is **True** if **at least one** of the combined conditions is True. (Like a flexible check)</li>
+            <li>**NOT (e.g., `not` or `!`):** Reverses the Boolean value of the condition. True becomes False, and False becomes True.</li>
+        </ul>
+
+        <h4>Python Code Example: Combining Conditions</h4>
+        <pre><code>
+has_degree = True
+has_experience = False
+age = 25
+
+# AND example: Must have both degree AND experience
+is_hired = has_degree and has_experience
+print("Hired (AND):", is_hired) # Output: False
+
+# OR example: Must be over 25 OR have experience
+can_apply = age > 25 or has_experience
+print("Can Apply (OR):", can_apply) # Output: False (since age > 25 is False, and has_experience is False)
+
+# NOT example: Inverts the result
+must_wait = not is_hired
+print("Must Wait (NOT):", must_wait) # Output: True
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Online Shopping Discount:</strong>
+            <p>A customer gets a discount if they have a **coupon code** *OR* their **order amount exceeds ₹1000** *AND* they are *NOT* a **VIP member** (who gets a fixed special rate).</p>
+            <pre><code>
+# Pseudocode
+if (has_coupon OR order_amount > 1000) AND NOT is_vip:
+    apply_standard_discount()
+            </code></pre>
+            Logical operators define the precise rules for complex business logic.
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (1.4)</h3>
+        <ol>
+            <li>If `A` is True and `B` is False, what is the resulting value of `(A AND B)`?</li>
+            <li>If a student needs a grade of 90 *or* above *and* an attendance of 75% *or* above, how would you combine the two relational checks using a logical operator?</li>
+            <li>Why is the `NOT` operator often used in situations where you are waiting for a condition to become true (e.g., waiting for a file to finish downloading)?</li>
+        </ol>
+    </article>
+
+    <article id="pc-precedence" class="concept">
+        <div class="breadcrumb">Track 1 · Level 1 · 1.5</div>
+        <h2>🔢 Operator Precedence</h2>
+        <p class="tagline">Operator precedence is the set of rules that determines the order in which operations in a single expression are evaluated.</p>
+
+        <div class="badge-row">
+            <span class="badge">Evaluation Order</span>
+            <span class="badge">Parentheses Rule</span>
+            <span class="badge">PEMDAS/BODMAS</span>
+        </div>
+        
+        ---
+
+        <h3>General Precedence Order (High to Low)</h3>
+        <p>Similar to mathematical rules (like BODMAS/PEMDAS), programming languages follow a hierarchy:</p>
+        <ol>
+            <li>**Parentheses `()`:** Expressions inside parentheses are always evaluated first.</li>
+            <li>**Multiplication, Division, Modulo `*, /, %`:** These are evaluated before addition/subtraction.</li>
+            <li>**Addition, Subtraction `+, -`:** These are evaluated after multiplication/division.</li>
+            <li>**Relational Operators `==, !=, >, <, >=, <=`**</li>
+            <li>**Logical Operators `NOT, AND, OR`** (NOT usually before AND, AND before OR).</li>
+        </ol>
+
+        <h4>Python Code Example: Precedence in Action</h4>
+        <pre><code>
+A = 10
+B = 5
+C = 2
+
+# Example 1: Multiplication first
+result1 = A + B * C 
+# Evaluation: 10 + (5 * 2) = 10 + 10 = 20
+
+# Example 2: Parentheses first
+result2 = (A + B) * C 
+# Evaluation: (10 + 5) * 2 = 15 * 2 = 30
+
+print(f"Result 1: {result1}")
+print(f"Result 2: {result2}")
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Compound Interest Calculation:</strong><br />
+            <p>The formula for final amount is $A = P(1 + r/n)^{nt}$. Without parentheses, a programming expression for this would be incorrect.</p>
+            <pre><code>
+# Correct use of parentheses to enforce order
+FinalAmount = Principal * ((1 + (Rate / n)) ** (n * Time))
+            </code></pre>
+            The parentheses ensure the inner division is done, then the addition, then the exponentiation.
+        </div>
+
+        <p class="note">
+            **Best Practice:** When in doubt about precedence, use **parentheses** to explicitly control the order of evaluation. This makes your code clearer and prevents unexpected bugs.
+        </p>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (1.5)</h3>
+        <ol>
+            <li>In the expression `X * Y + Z`, which operation is performed first?</li>
+            <li>If `A=True` and `B=False`, what is the final result of `A AND NOT B`? (Note the precedence of `NOT` over `AND`).</li>
+            <li>Write a line of pseudocode for calculating the average of three numbers, `num1`, `num2`, and `num3`, using parentheses to ensure correctness.</li>
+        </ol>
+    </article>
+
+    <article id="pc-cond" class="concept">
+        <div class="breadcrumb">Track 1 · Level 2 · 2.1</div>
+        <h2>🚦 Conditional Statements (If-Else)</h2>
+        <p class="tagline">Conditional statements are the way programs choose which code to run based on whether a condition is True or False.</p>
+        
+        <div class="badge-row">
+            <span class="badge">Control Flow</span>
+            <span class="badge">Decision Making</span>
+            <span class="badge">Branching</span>
+        </div>
+
+        ---
+
+        <h3>The If-Else Structure</h3>
+        <p>The `if` statement tests a condition (usually created by a relational or logical operator). If the condition is True, the code block under `if` executes. If the condition is False, the optional `else` block executes.</p>
+        
+        <h4>Basic Structure (if / else)</h4>
+        <pre><code>
+// Pseudocode
+if condition_is_true:
+    // Block A: Execute this code
+    do_action_A()
+else:
+    // Block B: Execute this code
+    do_action_B()
+        </code></pre>
+        
+        <h4>Structure with Multiple Choices (Else-If)</h4>
+        <p>The `else if` (often written as `elif` in Python) allows you to check a series of conditions sequentially.</p>
+        <pre><code>
+if condition1:
+    do_action1()
+elif condition2: // Only checked if condition1 was False
+    do_action2()
+else: // Only runs if ALL previous conditions were False
+    do_default_action()
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Traffic Light Control:</strong>
+            <pre><code>
+# Pseudocode for a simple traffic controller
+light_color = "Green"
+
+if light_color == "Green":
+    print("Go")
+elif light_color == "Yellow":
+    print("Prepare to stop")
+else: # Implies light_color == "Red"
+    print("Stop")
+            </code></pre>
+            The program chooses one and only one path based on the current state.
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (2.1)</h3>
+        <ol>
+            <li>What is the function of the `else if` (or `elif`) clause in a conditional statement?</li>
+            <li>If you have an `if-else` statement, is it possible for both the `if` block and the `else` block to execute? Why or why not?</li>
+            <li>Write a simple Python `if-else` statement to print "High" if a variable `score` is greater than 80, and "Low" otherwise.</li>
+        </ol>
+    </article>
+
+    <article id="pc-nested-cond" class="concept">
+        <div class="breadcrumb">Track 1 · Level 2 · 2.2</div>
+        <h2>📦 Nested Conditional Statements</h2>
+        <p class="tagline">Nesting involves placing one conditional statement inside the code block of another conditional statement, allowing for multi-layered decision-making.</p>
+        
+        <div class="badge-row">
+            <span class="badge">Multi-level Decision</span>
+            <span class="badge">Indentation</span>
+        </div>
+        
+        ---
+
+        <h3>Structure of Nested Conditionals</h3>
+        <p>A nested conditional only runs its inner checks if the surrounding outer condition is first met. This creates very specific criteria for the inner code to execute.</p>
+
+        <h4>Pseudocode Example: Double Check</h4>
+        <pre><code>
+if has_internet_connection:
+    print("Connection OK.")
+    if user_is_logged_in:
+        print("Access granted to the portal.")
+    else:
+        print("Please log in first.")
+else:
+    print("Cannot connect to the server.")
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Scholarship eligibility:</strong>
+            <pre><code>
+if marks >= 90:
+    print("Great score! Checking income...")
+    if annual_family_income <= 200000:
+        print("Approved: Full Scholarship")
+    else:
+        print("Approved: Partial Scholarship (Income too high for full)")
+else:
+    print("Not eligible for scholarship.")
+            </code></pre>
+            <p>Notice that the income check only happens if the marks requirement is satisfied first.</p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (2.2)</h3>
+        <ol>
+            <li>In a nested conditional, under what circumstances does the innermost `else` block get executed?</li>
+            <li>Re-write the "Scholarship eligibility" example using a single `if` statement and the `AND` logical operator. Which format (nested or single `if`) is sometimes considered more readable for this specific logic?</li>
+            <li>If the outer condition is `False`, will the inner conditional statement even be checked?</li>
+        </ol>
+    </article>
+
+    <article id="pc-loops" class="concept">
+        <div class="breadcrumb">Track 1 · Level 2 · 2.3</div>
+        <h2>🔄 Loops – Basics</h2>
+        <p class="tagline">Loops are fundamental control structures that execute a block of code repeatedly until a specified condition is no longer met.</p>
+        
+        <div class="badge-row">
+            <span class="badge">Iteration</span>
+            <span class="badge">Code Reusability</span>
+            <span class="badge">While / For</span>
+        </div>
+        
+        ---
+
+        <h3>Why Use Loops?</h3>
+        <p>
+            The primary purpose of a loop is **automation** and **reducing redundancy**. Instead of writing the same code 100 times, a loop allows you to write it once and define a condition for its repetition. This makes code shorter, easier to maintain, and less error-prone.
+        </p>
+
+        <h3>Types of Loops (High-level)</h3>
+        <ul>
+            <li>**For Loop:** Used when you know the number of iterations in advance (e.g., repeating 10 times, or iterating over every item in a list).</li>
+            <li>**While Loop:** Used when the number of iterations is not known in advance, and the loop should continue until a certain condition becomes false (e.g., keep asking for input until the user types 'exit').</li>
+        </ul>
+
+        <h4>Pseudocode Example - For Loop (Definite Iteration)</h4>
+        <pre><code>
+// Pseudocode - for loop (print a message five times)
+for i from 1 to 5:
+    print("Hello", i)
+
+// Output:
+// Hello 1
+// Hello 2
+// ...
+// Hello 5
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Sending Batch Emails:</strong><br />
+            <p>An application needs to send a welcome email to 1,000 newly registered students.</p>
+            <pre><code>
+for each student in list_of_1000_students:
+    send_welcome_email(student.email, student.name)
+            </code></pre>
+            <p>This single loop handles the repetition for all 1000 recipients.</p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (2.3)</h3>
+        <ol>
+            <li>When should you typically choose a **For Loop** over a **While Loop**?</li>
+            <li>If you wanted to calculate the sum of all numbers from 1 to 100, why is using a loop better than manually writing `1 + 2 + 3 + ... + 100`?</li>
+            <li>Write a pseudocode line for a `while` loop that continues running as long as a variable `game_over` is `False`.</li>
+        </ol>
+    </article>
+
+    <article id="pc-loops-cond" class="concept">
+        <div class="breadcrumb">Track 1 · Level 2 · 2.4</div>
+        <h2>⏳ Loops with Conditions (While Loop Details)</h2>
+        <p class="tagline">The `while` loop is the perfect construct for indefinite iteration, running zero or more times based entirely on a condition.</p>
+        
+        <div class="badge-row">
+            <span class="badge">Indefinite Iteration</span>
+            <span class="badge">Pre-Test Loop</span>
+        </div>
+
+        ---
+
+        <h3>The While Loop Structure</h3>
+        <p>The **while loop** is a **pre-test loop**: the condition is checked *before* the loop body runs even once. If the condition is initially False, the code inside the loop will never execute.</p>
+
+        <h4>Pseudocode Example - While Loop</h4>
+        <pre><code>
+balance = 10000
+installment = 500
+
+while balance > 0:
+    print(f"Paying {installment}. Balance remaining: {balance}")
+    balance = balance - installment
+    
+print("Loan fully paid.")
+        </code></pre>
+        <p>This loop continues running, paying the installment, until `balance` is no longer greater than 0.</p>
+
+        <div class="example-box">
+            <strong>Real-world example – Waiting for Data (Polling):</strong>
+            <pre><code>
+file_downloaded = False
+while not file_downloaded:
+    check_server_status()
+    wait_1_second()
+    
+print("Download Complete!")
+            </code></pre>
+            <p>The code keeps checking the status until the condition (`not file_downloaded`) becomes False.</p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (2.4)</h3>
+        <ol>
+            <li>What does it mean that a `while` loop is a "pre-test" loop?</li>
+            <li>If the initial value of `balance` in the example code was 0, how many times would the loop body execute?</li>
+            <li>If you use a `while True:` loop, what mechanism (covered later in 2.7) must you include to prevent it from becoming an infinite loop?</li>
+        </ol>
+    </article>
+
+    <article id="pc-nested-loops" class="concept">
+        <div class="breadcrumb">Track 1 · Level 2 · 2.5</div>
+        <h2>🗺️ Nested Loops</h2>
+        <p class="tagline">A nested loop is a loop placed entirely within the body of another loop (an outer loop), creating a powerful structure for handling grids, matrices, or combinations.</p>
+        
+
+        <div class="badge-row">
+            <span class="badge">Multi-dimensional</span>
+            <span class="badge">Matrix Processing</span>
+        </div>
+        
+        ---
+
+        <h3>How Nested Loops Work</h3>
+        <p>For every single iteration of the **Outer Loop**, the **Inner Loop** completes its entire cycle of iterations. This relationship makes them ideal for traversing two-dimensional data structures like tables or arrays with rows and columns.</p>
+
+        <h4>Pseudocode Example: Printing Coordinates</h4>
+        <pre><code>
+for row from 1 to 3:
+    for col from 1 to 4:
+        print(f"Seat ({row}, {col})")
+
+// Output starts like:
+// Seat (1, 1)
+// Seat (1, 2)
+// Seat (1, 3)
+// Seat (1, 4)
+// Seat (2, 1)
+// ... and so on.
+        </code></pre>
+        <p>The inner loop runs 4 times for each of the 3 times the outer loop runs, resulting in $3 \times 4 = 12$ total prints.</p>
+
+        <div class="example-box">
+            <strong>Real-world example – Spreadsheet Processing:</strong><br />
+            <p>Imagine processing data in a spreadsheet. You would use a nested loop:</p>
+            <pre><code>
+for each row in spreadsheet:
+    for each cell in row:
+        process_data(cell)
+            </code></pre>
+            <p>This ensures every single cell in the two-dimensional data structure is visited once.</p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (2.5)</h3>
+        <ol>
+            <li>If the outer loop runs 5 times and the inner loop runs 3 times, how many total times will the code block inside the inner loop execute?</li>
+            <li>Why are nested loops the preferred way to access elements in a two-dimensional array (like a chessboard or a cinema seating plan)?</li>
+            <li>If you were to use nested loops to print a 4x4 grid of stars (`*`), what would be the range of the inner and outer loops?</li>
+        </ol>
+    </article>
+
+    <article id="pc-loop-concepts" class="concept">
+        <div class="breadcrumb">Track 1 · Level 2 · 2.6</div>
+        <h2>⚙️ Looping Concepts (Control Variables)</h2>
+        <p class="tagline">Every loop relies on three essential control components to function correctly and avoid infinite execution.</p>
+
+        <div class="badge-row">
+            <span class="badge">Initialization</span>
+            <span class="badge">Condition</span>
+            <span class="badge">Update</span>
+        </div>
+
+        ---
+
+        <h3>The Three Pillars of Loop Control</h3>
+        <p>The integrity of a loop depends on managing its **control variable** using these three parts:</p>
+        <ul>
+            <li>**Initialization:** Sets the starting value for the loop's control variable (or counter). *e.g.,* <code>i = 0</code>. This happens **once**.</li>
+            <li>**Condition:** A relational or logical expression that is checked before each iteration. If True, the loop continues; if False, the loop terminates. *e.g.,* <code>i < 10</code>.</li>
+            <li>**Update:** A statement that modifies the control variable toward the condition becoming False. *e.g.,* <code>i++</code> (increment) or <code>i = i - 1</code> (decrement). This happens **after** each iteration.</li>
+        </ul>
+
+        <h4>Pseudocode Example: Formal For Loop Structure</h4>
+        <pre><code>
+// Structure: Initialization; Condition; Update
+for i = 1; i <= 5; i++: 
+    print(i)
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Countdown Timer:</strong><br />
+            <p>Creating a 10-second timer involves setting and managing a loop counter:</p>
+            <ul>
+                <li>**Initialization:** `timer = 10`</li>
+                <li>**Condition:** `while timer > 0`</li>
+                <li>**Update:** `timer = timer - 1`</li>
+            </ul>
+            <p>If the update step is forgotten, the timer will never decrease and the loop will run forever.</p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (2.6)</h3>
+        <ol>
+            <li>In the sequence of a loop, which of the three components is executed only once?</li>
+            <li>If the condition of a `for` loop is `i < 10` and the update is `i--` (decrement), what type of loop error will likely occur?</li>
+            <li>Why is it crucial that the **update** statement moves the control variable closer to the **condition** being false?</li>
+        </ol>
+    </article>
+
+    <article id="pc-break" class="concept">
+        <div class="breadcrumb">Track 1 · Level 2 · 2.7</div>
+        <h2>🚪 Breaking out of Loops (`break`)</h2>
+        <p class="tagline">The `break` statement immediately and unconditionally exits the current loop, regardless of whether the loop's official condition is still True.</p>
+
+        <div class="badge-row">
+            <span class="badge">Loop Exit</span>
+            <span class="badge">Efficiency</span>
+        </div>
+
+        ---
+
+        <h3>Using the `break` Statement</h3>
+        <p>The `break` statement is typically used inside a conditional check (`if` statement) within a loop. It's used when you achieve the desired result early and no longer need to continue iterating.</p>
+
+        <h4>Pseudocode Example: Finding an Item</h4>
+        <pre><code>
+students = ["Priya", "Ravi", "Abhiram", "Kiran"]
+target = "Abhiram"
+
+for each student in students:
+    if student == target:
+        print("Found Abhiram! Stopping search...")
+        break // Exit the loop here
+    print(f"Checking {student}...")
+
+print("Search finished.")
+        </code></pre>
+        <p>Without `break`, the loop would continue checking "Kiran" unnecessarily after finding the target.</p>
+
+        <div class="example-box">
+            <strong>Real-world example – Search Bar Efficiency:</strong><br />
+            <p>When you type a name into a contact list (which might have 10,000 entries), the program starts searching. As soon as it finds the first match, it should stop searching the rest of the list to save time and system resources.</p>
+            <p>The `break` statement provides this **efficiency boost**.</p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (2.7)</h3>
+        <ol>
+            <li>What happens to the remaining iterations of a loop when the `break` statement is executed?</li>
+            <li>In the search bar example, if the target name was the very last item in the list, would the `break` statement still save time?</li>
+            <li>When should a `break` statement be avoided in favour of simply changing the loop's main condition to `False`?</li>
+        </ol>
+    </article>
+
+    <article id="pc-infinite" class="concept">
+        <div class="breadcrumb">Track 1 · Level 2 · 2.8</div>
+        <h2>🛑 Infinite Loops</h2>
+        <p class="tagline">An infinite loop is a sequence of instructions that will continue endlessly because the termination condition is never reached.</p>
+
+        <div class="badge-row">
+            <span class="badge">No Termination</span>
+            <span class="badge">Unintentional Bug</span>
+            <span class="badge">Event-Driven Design</span>
+        </div>
+        
+        ---
+
+        <h3>Causes and Purpose of Infinite Loops</h3>
+        <p>An infinite loop occurs when the loop condition always evaluates to True. They can be:</p>
+        <ul>
+            <li>**Unintentional (Bug):** Caused by forgetting the **update** step or creating a faulty condition (e.g., `i--` when the condition is `i < 10`). This can crash a program by consuming all CPU/memory.</li>
+            <li>**Intentional (Design):** Used in systems that are meant to run continuously, waiting for an event (like user input or a network signal). These loops rely on an internal mechanism (like a `break` or system shutdown) to stop.</li>
+        </ul>
+
+        <h4>Pseudocode Example: Intentional Infinite Loop</h4>
+        <pre><code>
+while true:
+    event = listen_for_user_input()
+    if event == "Exit":
+        break // System relies on an internal exit condition
+    process(event)
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Operating System Core:</strong><br />
+            <p>The core of an operating system (OS) is often built around an intentional infinite loop. This main loop continuously checks for hardware inputs (keyboard, mouse clicks), application requests, and network activity. It only stops when you click "Shut Down."</p>
+            <p>If this loop stopped, your computer would freeze.</p>
+        </div>
+
+        <p class="note">
+            **Debugging Tip:** If your program seems to freeze or hangs without crashing, it is very likely stuck in an unintentional infinite loop. Check your `while` loop updates!
+        </p>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (2.8)</h3>
+        <ol>
+            <li>What is the most common mistake that leads to an unintentional infinite loop in a `while` statement?</li>
+            <li>Provide an example of a system (other than an Operating System) where an intentional infinite loop is a necessary part of the design.</li>
+            <li>If you see a `for` loop in a programming language that looks like `for(;;)`, what does that typically represent?</li>
+        </ol>
+    </article>
+    <article id="pc-fn-intro" class="concept">
+        <div class="breadcrumb">Track 1 · Level 3 · 3.1</div>
+        <h2>🛠️ Introduction to Functions</h2>
+        <p class="tagline">A function is a named, reusable block of code designed to perform a specific, well-defined task.</p>
+
+        <div class="badge-row">
+            <span class="badge">Modularity</span>
+            <span class="badge">Reusability</span>
+            <span class="badge">Abstraction</span>
+        </div>
+
+        ---
+
+        <h3>What is a Function? 🧩</h3>
+        <p>
+            Functions are the building blocks of structured programming. They allow you to:
+        </p>
+        <ol>
+            <li>**Achieve Reusability (DRY - Don't Repeat Yourself):** Instead of copying the same logic (like calculating tax) multiple times, you write it once inside a function and call it whenever needed.</li>
+            <li>**Improve Modularity:** They break down a large program into smaller, manageable parts, making the overall code easier to read, debug, and maintain.</li>
+            <li>**Enable Abstraction:** Once written, you only need to know *what* a function does (its purpose and how to call it), not *how* it performs its internal task.</li>
+        </ol>
+
+        <h4>Key Components of a Function</h4>
+        <ul>
+            <li>**Name:** A meaningful identifier (e.g., `calculate_area`, `send_email`).</li>
+            <li>**Parameters/Arguments:** Input values the function needs to operate on (e.g., `length` and `width` for an area function).</li>
+            <li>**Body:** The block of code that executes the task.</li>
+            <li>**Return Value:** The output value the function sends back to the part of the program that called it.</li>
+        </ul>
+
+        <h4>Pseudocode Example: Define and Call</h4>
+        <pre><code>
+// Define the function
+function calculate_area(length, width):
+    area = length * width
+    return area
+
+// Call the function (Reusability in action)
+room_area = calculate_area(5, 8) 
+desk_area = calculate_area(1.5, 0.75)
+
+print(f"Room area: {room_area}") // Output: 40
+print(f"Desk area: {desk_area}") // Output: 1.125
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world analogy – Vending Machine:</strong><br />
+            <p>
+                A vending machine is like a function:
+            </p>
+            <ul>
+                <li>**Input (Argument):** You insert money and press a button.</li>
+                <li>**Internal Process (Body):** The machine checks the money, verifies stock, and dispenses the item.</li>
+                <li>**Output (Return Value):** You receive the item and change (or an error message).</li>
+            </ul>
+            <p>You don't need to know the complex internal mechanism to use it.</p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (3.1)</h3>
+        <ol>
+            <li>What is the primary benefit of the "Don't Repeat Yourself" (DRY) principle, which functions help enforce?</li>
+            <li>Differentiate between a **parameter** (defined in the function signature) and an **argument** (used when calling the function).</li>
+            <li>Write a pseudocode function named `is_even` that accepts one argument `number` and returns `true` if the number is even, and `false` otherwise.</li>
+        </ol>
+    </article>
+
+    <article id="pc-fn-nested" class="concept">
+        <div class="breadcrumb">Track 1 · Level 3 · 3.2</div>
+        <h2>📞 Nested Function Calls</h2>
+        <p class="tagline">Nested function calls occur when the return value or result of one function call is immediately used as an argument to another function.</p>
+
+        <div class="badge-row">
+            <span class="badge">Functional Composition</span>
+            <span class="badge">Order of Execution</span>
+        </div>
+
+        ---
+
+        <h3>Function Composition and Execution Order</h3>
+        <p>
+            Nesting functions allows you to build complex operations by chaining simple, single-purpose functions together. The execution order always works from the **innermost function call outwards**.
+        </p>
+
+        <h4>Pseudocode Example: Chaining Operations</h4>
+        <p>Imagine you have three functions: `add_tax`, `apply_discount`, and `round_to_nearest_dollar`.</p>
+        <pre><code>
+// Assume initial_price = 100
+// Note: Execution starts with the innermost function call.
+
+final_price = round_to_nearest_dollar( add_tax( apply_discount(initial_price, 0.10) ) )
+
+// Step 1 (Innermost): apply_discount(100, 0.10) returns 90
+// Step 2 (Middle): add_tax(90) returns 99.90 (if tax is 11%)
+// Step 3 (Outermost): round_to_nearest_dollar(99.90) returns 100.00
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – E-commerce Checkout:</strong><br />
+            <p>A typical checkout process uses nested calls to calculate the final amount:</p>
+            <pre><code>
+FinalCost = calculate_grand_total( 
+              calculate_shipping( 
+                apply_coupon(cart_subtotal, "WELCOME10")
+              )
+            )
+            </code></pre>
+            <p>This composition ensures that the coupon is applied, then shipping is calculated, and finally, the grand total is computed, ensuring the correct financial logic.</p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (3.2)</h3>
+        <ol>
+            <li>If you have functions `F1(x)`, `F2(x)`, and `F3(x)`, which part of the expression `F1(F2(F3(5)))` executes first?</li>
+            <li>What is the benefit of using nested function calls compared to storing every intermediate result in a separate variable?</li>
+            <li>Why is careful order important when chaining functions like `capitalize(reverse(name))`?</li>
+        </ol>
+    </article>
+
+    <article id="pc-arr-define" class="concept">
+        <div class="breadcrumb">Track 1 · Level 3 · 3.3</div>
+        <h2>🗄️ Defining Arrays (Lists in Python)</h2>
+        <p class="tagline">An array is a data structure used to store a fixed-size or dynamic-size collection of elements of the same datatype, accessed via an index.</p>
+        
+
+        <div class="badge-row">
+            <span class="badge">Data Structure</span>
+            <span class="badge">Ordered Collection</span>
+            <span class="badge">Homogeneous (in many languages)</span>
+        </div>
+
+        ---
+
+        <h3>What is an Array?</h3>
+        <p>
+            An array provides a way to handle a sequence of related values using a single variable name. Instead of declaring `mark1`, `mark2`, `mark3`, etc., you declare one array variable, `marks`, to hold all of them.
+        </p>
+        <ul>
+            <li>**Indexing:** Elements in an array are always accessed using an integer **index**, which typically starts at **0** (the first element).</li>
+            <li>**Contiguous Memory:** In many traditional languages (like C), array elements are stored right next to each other in memory, allowing for very fast access.</li>
+            <li>**Fixed vs. Dynamic:** Some languages require the size of the array to be fixed upon creation (static); others (like Python lists) allow the size to change (dynamic).</li>
+        </ul>
+
+        <h4>Pseudocode Example: Declaration and Initialization</h4>
+        <pre><code>
+// Pseudocode (C-like definition)
+// Declares an array that can hold 5 integers, initializing them.
+int marks[5] = {85, 90, 76, 92, 88}
+
+// Python List (Dynamic)
+student_names = ["Abhiram", "Priya", "Ravi", "Lakshmi"]
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world analogy – Library Shelves:</strong><br />
+            <p>
+                Think of an array as a shelf dedicated to one type of book (e.g., Fiction).
+            </p>
+            <ul>
+                <li>The **Shelf Name** is the array variable name (e.g., `Fiction_Books`).</li>
+                <li>The **Shelf Slots** (Position 0, 1, 2...) are the indexes.</li>
+                <li>The **Books** are the elements (data values).</li>
+            </ul>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (3.3)</h3>
+        <ol>
+            <li>If an array has 10 elements, what is the index of the last element?</li>
+            <li>In the pseudocode example `int marks[5] = {85, 90, 76, 92, 88}`, what does the number `5` inside the square brackets signify?</li>
+            <li>If a variable must store a sequence of colors, say "Red", "Green", and "Blue", write a pseudocode line to define an array for this purpose.</li>
+        </ol>
+    </article>
+
+    <article id="pc-arr-access" class="concept">
+        <div class="breadcrumb">Track 1 · Level 3 · 3.4</div>
+        <h2>➡️ Accessing & Updating Array Elements</h2>
+        <p class="tagline">Individual elements in an array are accessed and modified using the square bracket notation `[]` containing the element's index.</p>
+
+        <div class="badge-row">
+            <span class="badge">Indexing</span>
+            <span class="badge">Mutation</span>
+            <span class="badge">Array Bounds</span>
+        </div>
+
+        ---
+
+        <h3>The Role of Indexing</h3>
+        <p>
+            The index is the address or position of the element within the array. Since the first element is at index 0, the process is often called **zero-based indexing**.
+        </p>
+
+        <h4>Pseudocode Example: Read and Write</h4>
+        <pre><code>
+marks = {85, 90, 76, 92, 88} // Array of 5 elements
+
+// Access (Read)
+midterm_mark = marks[1] 
+print(midterm_mark) // Output: 90 (The second element)
+
+// Update (Write)
+marks[0] = 95 // The first element is now changed from 85 to 95
+
+// Accessing the last element:
+last_element = marks[4] // Index is Size - 1
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Critical Concept: Array Index Out of Bounds</strong><br />
+            <p>
+                Attempting to access an index that does not exist (e.g., trying to read `marks[5]` in the array above, which only goes up to index 4) is called an **Index Out of Bounds** error. This is a common and serious programming error that can crash your program or lead to unpredictable behaviour.
+            </p>
+        </div>
+
+        <div class="example-box">
+            <strong>Real-world example – Playlist:</strong><br />
+            <p>
+                A music playlist is an array of songs.
+            </p>
+            <ul>
+                <li>`songs[0]` is the first song played.</li>
+                <li>You can update the playlist by saying `songs[2] = "New Song Title"` to replace the third track.</li>
+            </ul>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (3.4)</h3>
+        <ol>
+            <li>If a variable `grades` holds an array `["A", "B", "C"]`, what value is returned by `grades[2]`?</li>
+            <li>What kind of error occurs if you try to assign a value to an index beyond the array's defined size?</li>
+            <li>Write a pseudocode line to change the second element of an array named `inventory` to the value 50.</li>
+        </ol>
+    </article>
+
+    <article id="pc-arr-2d" class="concept">
+        <div class="breadcrumb">Track 1 · Level 3 · 3.5</div>
+        <h2>🌐 Two-Dimensional Arrays (Matrices)</h2>
+        <p class="tagline">A two-dimensional (2D) array is an array of arrays, used to represent tabular data, grids, or mathematical matrices using both rows and columns.</p>
+        [0] through [2][2]]
+
+        <div class="badge-row">
+            <span class="badge">Matrix</span>
+            <span class="badge">Rows & Columns</span>
+            <span class="badge">Nested Data</span>
+        </div>
+
+        ---
+
+        <h3>Structure and Indexing</h3>
+        <p>
+            A 2D array requires two indexes for access:
+        </p>
+        <ul>
+            <li>The **first index** refers to the **row**.</li>
+            <li>The **second index** refers to the **column** within that row.</li>
+        </ul>
+        <p>The structure is often visualized as a grid or spreadsheet.</p>
+
+        <h4>Pseudocode Example: Declaration and Access (3x2 Matrix)</h4>
+        <pre><code>
+// 3 students (rows), 2 subjects (columns: Math, Physics)
+int marks[3][2] = {
+    {80, 90}, // Student 1 marks
+    {70, 85}, // Student 2 marks
+    {88, 92}  // Student 3 marks
+}
+
+// Access Student 2's Physics mark (Row 1, Column 1)
+physics_mark = marks[1][1] 
+print(physics_mark) // Output: 85
+
+// Access Student 3's Math mark (Row 2, Column 0)
+math_mark = marks[2][0]
+print(math_mark) // Output: 88
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Cinema Seating Chart:</strong><br />
+            <p>
+                A seating chart for a theatre or lecture hall is a perfect 2D array representation.
+            </p>
+            <ul>
+                <li>`seats[5][10]` refers to the seat in Row 5, Column 10.</li>
+                <li>The value stored at that index might be a `True` or `False` (Occupied/Free).</li>
+            </ul>
+            <p>Accessing the entire column (e.g., all seats in Column 10) requires using a loop over the row index while keeping the column index fixed.</p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (3.5)</h3>
+        <ol>
+            <li>How many independent indexes are required to uniquely identify an element in a 2D array?</li>
+            <li>In a 4x5 2D array (4 rows, 5 columns), what is the index of the element located in the bottom-right corner?</li>
+            <li>Explain why a nested loop (as covered in 2.5) is essential for iterating through and printing every element in a 2D array.</li>
+        </ol>
+    </article>
+    <article id="py-basics-ops" class="concept">
+        <div class="breadcrumb">Track 2 · Level 4 · 4.1</div>
+        <h2>🐍 Python – Operators, Datatypes & Variables</h2>
+        <p class="tagline">Python simplifies many core concepts, featuring dynamic typing and powerful assignment operators.</p>
+
+        <div class="badge-row">
+            <span class="badge">Dynamic Typing</span>
+            <span class="badge">Assignment</span>
+            <span class="badge">Floor Division</span>
+        </div>
+
+        ---
+
+        <h3>Variables and Dynamic Typing</h3>
+        <p>
+            Python uses **Dynamic Typing**: you do not need to declare the variable's type (like `int` or `float`) before assigning a value. The interpreter figures out the type at runtime.
+        </p>
+        <pre><code>
+# 1. Variable Assignment (No explicit type declaration needed)
+name = "Abhiram"     # str
+age = 19             # int
+cgpa = 8.7           # float
+is_hosteller = True  # bool
+
+# 2. Reassignment (Type can change)
+age = "Nineteen" # Legal in Python, though generally discouraged as bad practice
+        </code></pre>
+
+        <h3>Python-Specific Operators</h3>
+        <p>While Python uses standard arithmetic and relational operators, it has a few key differences:</p>
+        <ul>
+            <li>`//` **Floor Division:** Returns the **integer part** of the quotient, discarding the fractional part. *e.g.,* $10 // 3 = 3$.</li>
+            <li>`**` **Exponentiation:** Used for powers. *e.g.,* $2 ** 4 = 16$.</li>
+            <li>**Assignment Operators:** Shorthand for updating variables. *e.g.,* `x += 5` is the same as `x = x + 5`. </li>
+        </ul>
+        
+        <h4>Python Code Example: Floor Division & Assignment</h4>
+        <pre><code>
+# Floor Division vs Standard Division
+result_float = 10 / 3      # 3.3333...
+result_floor = 10 // 3     # 3
+
+# Compound Assignment
+initial_score = 50
+bonus = 15
+initial_score += bonus    # initial_score is now 65
+
+print(f"Floor result: {result_floor}")
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Resource Allocation:</strong>
+            <p>
+                If a company has 100 laptops and 32 employees, you must use **floor division** to find how many whole laptops each employee gets (which, in this case, would be 3). Floor division ensures you deal only with complete units.
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (4.1)</h3>
+        <ol>
+            <li>If a variable `data` is initialized as `data = 15`, and the next line is `data = "fifteen"`, what feature of Python makes this change possible?</li>
+            <li>What is the result of the Python expression `20 / 6` versus `20 // 6`?</li>
+            <li>Write a single line of Python code to decrease a variable `stock_count` by 1 using a compound assignment operator.</li>
+        </ol>
+    </article>
+
+    <article id="py-strings" class="concept">
+        <div class="breadcrumb">Track 2 · Level 4 · 4.2</div>
+        <h2>📄 Strings in Python</h2>
+        <p class="tagline">Strings are immutable sequences of characters, supporting concatenation, repetition, and zero-based indexing.</p>
+
+        <div class="badge-row">
+            <span class="badge">Immutable</span>
+            <span class="badge">Indexing</span>
+            <span class="badge">Slicing</span>
+        </div>
+
+        ---
+
+        <h3>String Immutability and Indexing</h3>
+        <p>
+            In Python, strings are **immutable**, meaning once created, their individual characters cannot be changed. If you try to modify a string, Python actually creates a brand **new** string in memory.
+        </p>
+        <p>
+            Like arrays, strings are **indexed** starting from 0. Python also supports **negative indexing**, where `-1` refers to the last character, `-2` the second to last, and so on.
+        </p>
+        
+        <h4>Python Code Example: Indexing and Basic Operations</h4>
+        <pre><code>
+text = "SIMATS"
+length = len(text) # length is 6
+
+# Positive indexing (start from 0)
+first_char = text[0]  # 'S'
+
+# Negative indexing (start from the end)
+last_char = text[-1]  # 'S'
+
+# String Concatenation (+) and Repetition (*)
+greeting = "Hi" + " " + text  # "Hi SIMATS"
+stars = "*" * 5              # "*****"
+        </code></pre>
+        
+        <h3>String Slicing</h3>
+        <p>
+            **Slicing** is a powerful feature to extract a substring (a part of the string) using the syntax `[start:stop:step]`. The `stop` index is **exclusive** (the character at that index is *not* included).
+        </p>
+        <pre><code>
+data = "PYTHONDATATYPE"
+# Slice from index 0 up to (but not including) index 6
+first_part = data[0:6]  # "PYTHON"
+
+# Slice from index 6 to the end
+second_part = data[6:]  # "DATATYPE"
+
+# Reverse the string
+reversed_data = data[::-1]
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Parsing Data IDs:</strong>
+            <p>
+                If a Registration Number is `22EC123`, you can use slicing to quickly extract parts:
+                `year = reg_no[0:2]` (22)
+                `department = reg_no[2:4]` (EC)
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (4.2)</h3>
+        <ol>
+            <li>If `word = "PYTHON"`, what is the output of `word[3]`? What is the output of `word[-3]`?</li>
+            <li>In Python, if you use the expression `text[1:4]`, is the character at index 4 included in the result?</li>
+            <li>Why is the operation `full_name = first_name + last_name` called **concatenation** instead of addition?</li>
+        </ol>
+    </article>
+
+    <article id="py-cond" class="concept">
+        <div class="breadcrumb">Track 2 · Level 4 · 4.3</div>
+        <h2>🪜 Conditional Statements in Python</h2>
+        <p class="tagline">Python uses the keywords `if`, `elif`, and `else`, relying heavily on **indentation** to define code blocks.</p>
+
+        <div class="badge-row">
+            <span class="badge">Indentation</span>
+            <span class="badge">elif</span>
+            <span class="badge">Code Blocks</span>
+        </div>
+
+        ---
+
+        <h3>Indentation as Structure</h3>
+        <p>
+            Unlike many languages that use curly braces (`{}`) to denote code blocks, Python uses **colons (`:`)** to start a block (after `if`, `elif`, `else`) and **indentation** (typically 4 spaces) to define which statements belong to that block. This forces clean, readable code.
+        </p>
+        
+        <h4>Python Code Example: If-Elif-Else Ladder</h4>
+        <pre><code>
+marks = int(input("Enter marks: "))
+
+if marks >= 90:
+    print("Grade A")
+elif marks >= 75:  # Checked only if marks < 90
+    print("Grade B")
+elif marks >= 40:  # Checked only if marks < 75
+    print("Grade C")
+else:
+    print("Fail")
+        </code></pre>
+        
+        <h3>Logical Operators in Python</h3>
+        <p>Python uses plain English keywords for its logical operators, which are crucial in complex conditional checks:</p>
+        <ul>
+            <li>**AND:** `and`</li>
+            <li>**OR:** `or`</li>
+            <li>**NOT:** `not`</li>
+        </ul>
+
+        <div class="example-box">
+            <strong>Real-world example – Access Control:</strong>
+            <pre><code>
+is_admin = True
+is_verified = True
+
+# Combined check using 'and'
+if is_admin and is_verified:
+    print("Full administrative access granted.")
+elif is_verified:
+    print("Standard user access granted.")
+else:
+    print("Access Denied.")
+            </code></pre>
+            <p>Python's logical operators allow for compact, readable condition assembly.</p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (4.3)</h3>
+        <ol>
+            <li>What syntax element does Python use, instead of curly braces, to indicate the beginning of a code block after an `if` statement?</li>
+            <li>In a Python `if/elif/else` structure, what condition must be true for the code under the `else` block to execute?</li>
+            <li>How would you write the logical condition "if `x` is greater than 10 **or** `y` is less than 5" in Python?</li>
+        </ol>
+    </article>
+
+    <article id="py-lists" class="concept">
+        <div class="breadcrumb">Track 2 · Level 4 · 4.4</div>
+        <h2>📝 Lists in Python</h2>
+        <p class="tagline">The Python `list` is the primary workhorse for ordered, mutable collections, acting as a dynamic array.</p>
+        
+
+        <div class="badge-row">
+            <span class="badge">Mutable</span>
+            <span class="badge">Mixed Datatypes</span>
+            <span class="badge">Dynamic Size</span>
+        </div>
+
+        ---
+
+        <h3>Lists vs. Traditional Arrays</h3>
+        <p>
+            Unlike strict arrays (covered in 3.3), Python lists are incredibly flexible:
+        </p>
+        <ul>
+            <li>**Mutable:** You can change the contents (add, remove, or modify elements) *after* the list is created.</li>
+            <li>**Mixed Types:** A single list can hold different datatypes (integers, strings, floats, even other lists).</li>
+            <li>**Dynamic Size:** They can grow and shrink as needed using built-in methods (see 5.2).</li>
+        </ul>
+
+        <h4>Python Code Example: Creation and Access</h4>
+        <pre><code>
+# Creation (using square brackets)
+mixed_data = [42, "Welcome", 3.14, True]
+
+# Access (using index)
+reg_num = mixed_data[0] # 42
+
+# Modification (Mutation)
+mixed_data[1] = "Hello" # The list is now [42, "Hello", 3.14, True]
+
+# Adding an element (using a method)
+mixed_data.append("New Item")
+        </code></pre>
+
+        <h3>Slicing Lists</h3>
+        <p>
+            Just like strings, lists can be sliced using the `[start:stop:step]` syntax to return a new list containing only the desired portion.
+        </p>
+        <pre><code>
+numbers = [10, 20, 30, 40, 50, 60]
+first_three = numbers[:3] # [10, 20, 30]
+
+# Check if an item exists (Membership Test)
+is_present = 30 in numbers # True
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Shopping Cart:</strong>
+            <p>
+                A shopping cart is a list of items (`cart = ["Laptop", "Mouse", "Keyboard"]`).
+            </p>
+            <ul>
+                <li>The user adds an item: `cart.append("Webcam")`</li>
+                <li>The user changes their mind: `cart.remove("Mouse")`</li>
+            </ul>
+            <p>The list structure handles this dynamic behavior perfectly.</p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (4.4)</h3>
+        <ol>
+            <li>If you have a list `data = [1, 2, 3]`, and you execute `data[1] = 99`, what key property of Python lists allows this modification?</li>
+            <li>How would you use slicing to get the last two elements of a list named `scores`?</li>
+            <li>What is the result of the Python expression `50 in [10, 30, 50, 70]` and what is this operation called?</li>
+        </ol>
+    </article>
+
+    <article id="py-loops" class="concept">
+        <div class="breadcrumb">Track 2 · Level 4 · 4.5</div>
+        <h2>🔁 Loops in Python</h2>
+        <p class="tagline">Python simplifies iteration by focusing on the `for-each` loop pattern and the `while` loop for indefinite iteration.</p>
+        
+
+        <div class="badge-row">
+            <span class="badge">Iteration</span>
+            <span class="badge">For-Each Pattern</span>
+            <span class="badge">Range Function</span>
+        </div>
+
+        ---
+
+        <h3>The Python `for` Loop (The Iterating Loop)</h3>
+        <p>
+            Python's `for` loop is designed to iterate directly over the elements of a sequence (like a list, string, or tuple), simplifying the code compared to traditional C-style index-based loops.
+        </p>
+        
+        <h4>Example: Iterating Over a List</h4>
+        <pre><code>
+students = ["Abhiram", "Priya", "Ravi"]
+
+for name in students:
+    print(f"Hello, {name}!")
+
+# Output:
+# Hello, Abhiram!
+# Hello, Priya!
+# Hello, Ravi!
+        </code></pre>
+
+        <h3>The `range()` Function</h3>
+        <p>
+            If you need to iterate a specific number of times or access items by index, the built-in `range()` function generates a sequence of numbers.
+        </p>
+        <ul>
+            <li>`range(stop)`: Generates numbers from 0 up to (but not including) `stop`.</li>
+            <li>`range(start, stop)`: Generates numbers from `start` up to `stop`.</li>
+            <li>`range(start, stop, step)`: Includes a step size.</li>
+        </ul>
+        <pre><code>
+# Loop 5 times (i = 0, 1, 2, 3, 4)
+for i in range(5):
+    print(i)
+        </code></pre>
+
+        <h3>The Python `while` Loop</h3>
+        <p>
+            The `while` loop behaves identically to the pseudocode version, executing as long as the condition remains True.
+        </p>
+        <pre><code>
+count = 5
+while count > 0:
+    print("Countdown:", count)
+    count -= 1  # Crucial update step
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Inventory Check:</strong>
+            <p>
+                To check every item in an inventory system:
+                <pre><code>
+inventory = ["Shirt", "Pants", "Socks"]
+for item in inventory:
+    check_stock(item)
+                </code></pre>
+                This ensures no item is skipped, regardless of how many items are added to the list.
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (4.5)</h3>
+        <ol>
+            <li>What is the primary difference in syntax between a Python `for` loop and a traditional index-based `for` loop (as seen in pseudocode 2.3)?</li>
+            <li>If you want to loop through numbers 10, 12, 14, 16, and 18, what arguments would you pass to the `range()` function?</li>
+            <li>In the `while` loop example, what would happen if the line `count -= 1` was removed? (Relate this to topic 2.8).</li>
+        </ol>
+    </article>
+    
+    </main>
+    <article id="py-str-methods" class="concept">
+        <div class="breadcrumb">Track 2 · Level 5 · 5.1</div>
+        <h2>📝 String Methods</h2>
+        <p class="tagline">String methods are built-in functions that operate on string objects, allowing for common tasks like formatting, searching, and manipulation.</p>
+
+        <div class="badge-row">
+            <span class="badge">Object-Oriented</span>
+            <span class="badge">Immutable</span>
+            <span class="badge">Formatting</span>
+        </div>
+
+        ---
+
+        <h3>What are String Methods?</h3>
+        <p>
+            Since strings are objects in Python, they come bundled with many useful functions, called **methods**, accessed using the dot (`.`) notation (e.g., `my_string.upper()`).
+        </p>
+        <p>
+            Crucially, because strings are **immutable** (as discussed in 4.2), string methods **do not change the original string**. They always return a **new string** object with the modifications.
+        </p>
+
+        <h3>Common String Methods</h3>
+        <ul>
+            <li>`upper()`, `lower()`, `capitalize()`: Used for case manipulation.</li>
+            <li>`strip()`: Removes leading and trailing whitespace. Essential for cleaning user input.</li>
+            <li>`replace(old, new)`: Finds all occurrences of `old` substring and replaces them with `new`.</li>
+            <li>`split(delimiter)`: Splits the string into a **list** of substrings based on the specified delimiter.</li>
+            <li>`find(substring)`: Returns the starting index of the first occurrence of the substring, or `-1` if not found.</li>
+        </ul>
+
+        <h4>Python Code Example: Cleaning and Splitting Data</h4>
+        <pre><code>
+raw_input = "   abhiram.simats.in   "
+clean_email = raw_input.strip().lower() # Chain methods: "abhiram.simats.in"
+
+# Split the cleaned email by the dot character
+parts = clean_email.split(".") 
+
+print(f"Cleaned: {clean_email}")
+print(f"Domain: {parts[-1]}") # Output: in
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Processing CSV Files:</strong><br />
+            <p>
+                When reading a line of data from a comma-separated file (CSV) like `ID,Name,CGPA`:
+                <pre><code>
+line = "22EC123,Abhiram K,8.7"
+data_list = line.split(",")
+print(data_list) # Output: ['22EC123', 'Abhiram K', '8.7']
+                </code></pre>
+                The `split()` method converts the single string line into a usable list of individual data points.
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (5.1)</h3>
+        <ol>
+            <li>If `s = " Python "`, what is the final value of `s` after executing `s.strip()`? Why?</li>
+            <li>What is the purpose of the `find()` method, and what value does it return if the substring is not present?</li>
+            <li>Write a chain of string methods to take user input, remove any extra space, and ensure the first letter is capitalized, storing the result in a new variable `formatted_name`.</li>
+        </ol>
+    </article>
+
+    <article id="py-list-methods" class="concept">
+        <div class="breadcrumb">Track 2 · Level 5 · 5.2</div>
+        <h2>📋 List Methods</h2>
+        <p class="tagline">List methods are built-in functions that modify the list in place (mutability) or return information about it.</p>
+
+        <div class="badge-row">
+            <span class="badge">In-Place Modification</span>
+            <span class="badge">Sorting</span>
+            <span class="badge">Adding/Removing</span>
+        </div>
+
+        ---
+
+        <h3>In-Place Modification (Mutation)</h3>
+        <p>
+            Unlike strings, Python lists are **mutable**. Most list methods perform their changes **in place**, meaning the original list object is modified directly, and the method often returns `None`.
+        </p>
+
+        <h3>Common List Methods</h3>
+        <ul>
+            <li>`append(item)`: Adds a single item to the **end** of the list.</li>
+            <li>`insert(index, item)`: Inserts an item at a specific index.</li>
+            <li>`pop(index)`: Removes and **returns** the item at the specified index (or the last item if no index is given).</li>
+            <li>`remove(item)`: Removes the **first occurrence** of the specified item by value.</li>
+            <li>`sort()`: Sorts the list **in place** (alphabetically for strings, numerically for numbers).</li>
+            <li>`reverse()`: Reverses the order of elements **in place**.</li>
+        </ul>
+
+        <h4>Python Code Example: Modifying a List</h4>
+        <pre><code>
+marks = [50, 85, 90, 75]
+
+# Add a new mark
+marks.append(60)       # marks is now [50, 85, 90, 75, 60]
+
+# Remove the item '90' by value
+marks.remove(90)       # marks is now [50, 85, 75, 60]
+
+# Sort the list numerically in place
+marks.sort()           # marks is now [50, 60, 75, 85]
+
+print(f"Final Marks: {marks}")
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Leaderboard Management:</strong><br />
+            <p>
+                A game leaderboard maintains a list of scores.
+            </p>
+            <ol>
+                <li>New player finishes: `scores.append(new_score)`</li>
+                <li>The list must be updated for display: `scores.sort(reverse=True)` (to sort descending)</li>
+            </ol>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (5.2)</h3>
+        <ol>
+            <li>What is the fundamental difference in behavior between the `sort()` method (for lists) and methods like `upper()` (for strings)?</li>
+            <li>If `items = ["A", "B", "C"]`, what does `items.pop(1)` return, and what is the new content of `items`?</li>
+            <li>You have a list of names. If you use `names.remove("Ravi")`, but Ravi is present twice, which occurrence is removed?</li>
+        </ol>
+    </article>
+
+    <article id="py-list-comp" class="concept">
+        <div class="breadcrumb">Track 2 · Level 5 · 5.3</div>
+        <h2>⚡ List Comprehensions</h2>
+        <p class="tagline">List comprehensions provide a concise and highly readable way to create lists based on existing sequences.</p>
+
+        <div class="badge-row">
+            <span class="badge">Conciseness</span>
+            <span class="badge">Pythonic</span>
+            <span class="badge">Filtering</span>
+        </div>
+
+        ---
+
+        <h3>Syntax and Efficiency</h3>
+        <p>
+            List comprehensions are a syntactic feature unique to Python. They combine a **loop** and a **conditional statement** into a single line, making code cleaner and often faster than using traditional `for` loops.
+        </p>
+
+        <h4>General Structure</h4>
+        <p>The structure is `[expression for item in iterable if condition]`:</p>
+        <ol>
+            <li>**`expression`**: What to do with the item (e.g., `item * 2`).</li>
+            <li>**`for item in iterable`**: The loop that iterates over a sequence.</li>
+            <li>**`if condition` (Optional)**: A filter to include only certain items.</li>
+        </ol>
+
+        <h4>Python Code Example: Mapping and Filtering</h4>
+        <pre><code>
+nums = [1, 2, 3, 4, 5, 6]
+
+# 1. Mapping (Transformation)
+squares = [n*n for n in nums] 
+# Output: [1, 4, 9, 16, 25, 36]
+
+# 2. Filtering
+evens = [n for n in nums if n % 2 == 0] 
+# Output: [2, 4, 6]
+
+# 3. Combined Filtering and Mapping
+even_squares = [n*n for n in nums if n % 2 == 0]
+# Output: [4, 16, 36]
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Data Cleaning:</strong><br />
+            <p>
+                Filtering out invalid or missing data points (like placeholder values of `-1`):
+                <pre><code>
+raw_scores = [90, 78, -1, 55, -1, 95]
+valid_scores = [s for s in raw_scores if s != -1]
+print(valid_scores) # Output: [90, 78, 55, 95]
+                </code></pre>
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (5.3)</h3>
+        <ol>
+            <li>How many lines of code are required to generate a list containing the cube of every number from 0 to 9 using list comprehension?</li>
+            <li>Explain the difference in function between the expression part and the `if` condition part of a list comprehension.</li>
+            <li>Write a list comprehension to create a list of names, but only for those names that start with the letter 'P' from an existing list `all_names`.</li>
+        </ol>
+    </article>
+
+    <article id="py-tuples" class="concept">
+        <div class="breadcrumb">Track 2 · Level 5 · 5.4</div>
+        <h2>🔒 Tuples & Sequences</h2>
+        <p class="tagline">Tuples are ordered, immutable sequences used for heterogeneous data that should not change throughout the program's execution.</p>
+
+        <div class="badge-row">
+            <span class="badge">Immutable</span>
+            <span class="badge">Ordered</span>
+            <span class="badge">Faster</span>
+        </div>
+
+        ---
+
+        <h3>Tuples vs. Lists</h3>
+        <p>
+            Tuples are similar to lists: they are indexed, ordered, and can contain mixed datatypes. However, the key difference is **immutability**.
+        </p>
+        <ul>
+            <li>**Definition:** Defined using parentheses `()` or just commas.</li>
+            <li>**Immutability:** Once created, you cannot add, remove, or change elements inside the tuple.</li>
+            <li>**Use Case:** Ideal for fixed collections (like database records, coordinates, or function return values). They are generally faster to process than lists.</li>
+        </ul>
+
+        <h4>Python Code Example: Tuple Creation and Unpacking</h4>
+        <pre><code>
+# Tuple Creation
+coordinates = (13.0827, 80.2707) 
+rgb_color = 255, 0, 0        # Parentheses are often optional
+
+# Tuple Unpacking (Sequence Assignment)
+lat, lon = coordinates
+print(f"Latitude: {lat}")
+
+# Attempting mutation will cause an error
+# coordinates[0] = 14.0 # ERROR: 'tuple' object does not support item assignment
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – GPS Coordinates:</strong><br />
+            <p>
+                GPS coordinates (`(latitude, longitude)`) should always be stored as a tuple because the location is fixed and should not be accidentally altered during runtime.
+            </p>
+            <p>
+                They are also frequently used to swap variable values without an intermediary variable:
+                <pre><code>
+a = 10; b = 20
+a, b = b, a # a is now 20, b is now 10
+                </code></pre>
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (5.4)</h3>
+        <ol>
+            <li>If a data structure needs to store a collection of items that must not be changed after creation, should you use a List or a Tuple? Why?</li>
+            <li>How can you quickly assign the elements of a tuple `data = (10, 20)` to two separate variables, `x` and `y`?</li>
+            <li>What happens if you try to use the `append()` method on a tuple?</li>
+        </ol>
+    </article>
+
+    <article id="py-sets" class="concept">
+        <div class="breadcrumb">Track 2 · Level 5 · 5.5</div>
+        <h2>⚪ Sets</h2>
+        <p class="tagline">Sets are unordered collections of unique elements, optimized for mathematical set operations like union, intersection, and difference.</p>
+
+        <div class="badge-row">
+            <span class="badge">Unique Elements</span>
+            <span class="badge">Unordered</span>
+            <span class="badge">Set Theory</span>
+        </div>
+
+        ---
+
+        <h3>Key Properties of Sets</h3>
+        <p>Sets are ideal when membership testing (checking if an item is present) and ensuring uniqueness are the main requirements.</p>
+        <ul>
+            <li>**Uniqueness:** Duplicate elements are automatically discarded upon creation.</li>
+            <li>**Unordered:** Elements have no guaranteed index or order. You cannot access them using `set[0]`.</li>
+            <li>**Mutability:** Sets themselves are mutable (you can add or remove elements).</li>
+        </ul>
+
+        <h4>Python Code Example: Uniqueness and Operations</h4>
+        <pre><code>
+# Creation - duplicates are removed
+attendance = {"Ravi", "Priya", "Ravi", "Abhiram"} 
+print(attendance) 
+# Output: {'Ravi', 'Priya', 'Abhiram'} (Order may vary)
+
+day1 = {"Abhiram", "Priya", "Kiran"}
+day2 = {"Ravi", "Kiran", "Priya"}
+
+# Set Operations (using operators)
+both_days = day1 & day2       # Intersection (&): {'Priya', 'Kiran'}
+all_students = day1 | day2    # Union (|): {'Ravi', 'Priya', 'Abhiram', 'Kiran'}
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Unique Visitors:</strong><br />
+            <p>
+                In web analytics, if you collect IP addresses of users, storing them in a Set is the fastest way to get a count of the **unique visitors**, as the Set instantly handles duplicate addresses.
+            </p>
+            <p>
+                To quickly remove duplicates from an existing list: `unique_list = list(set(my_list))`
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (5.5)</h3>
+        <ol>
+            <li>If you define a set as `s = {1, 2, 3, 2, 1}`, how many elements will the final set `s` contain?</li>
+            <li>Why is it impossible to use square brackets (e.g., `my_set[0]`) to access the first element of a Set?</li>
+            <li>Which set operation would you use to find the students who attended both an online course (`online_set`) and a physical course (`physical_set`)?</li>
+        </ol>
+    </article>
+
+    <article id="py-dicts" class="concept">
+        <div class="breadcrumb">Track 2 · Level 5 · 5.6</div>
+        <h2>🔑 Dictionaries (Hash Maps)</h2>
+        <p class="tagline">Dictionaries are unordered, mutable collections of data stored as key-value pairs, providing fast lookups via keys.</p>
+
+        <div class="badge-row">
+            <span class="badge">Key-Value Pairs</span>
+            <span class="badge">Unordered (pre-Python 3.7)</span>
+            <span class="badge">Mutable</span>
+        </div>
+
+        ---
+
+        <h3>Key-Value Structure</h3>
+        <p>
+            Instead of using numerical indexes (0, 1, 2), dictionaries use unique, descriptive **keys** (usually strings) to retrieve associated **values**. This makes dictionaries ideal for modeling real-world objects.
+        </p>
+        <ul>
+            <li>**Definition:** Defined using curly braces `{}`.</li>
+            <li>**Keys:** Must be unique and immutable (like strings or tuples).</li>
+            <li>**Values:** Can be anything (lists, other dictionaries, numbers, etc.).</li>
+        </ul>
+
+        <h4>Python Code Example: Creation and Access</h4>
+        <pre><code>
+student = {
+    "name": "Abhiram",
+    "reg_no": "22EC123",
+    "cgpa": 8.7,
+    "subjects": ["Math", "Physics", "CS"]
+}
+
+# Accessing a value using its key
+student_name = student["name"] 
+print(f"Student: {student_name}")
+
+# Adding a new key-value pair
+student["hosteller"] = False 
+
+# Modifying an existing value
+student["cgpa"] = 9.0 
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world analogy – Employee ID Card:</strong><br />
+            <p>
+                An employee ID card is like a dictionary: the **label** on the card (e.g., "Employee Name") is the **key**, and the **data** next to it (e.g., "Abhiram K") is the **value**. You look up the information by the descriptive label.
+            </p>
+            <p>
+                Dictionaries are the foundation for formats like **JSON** (JavaScript Object Notation) used for data transfer over the internet.
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (5.6)</h3>
+        <ol>
+            <li>What is the advantage of using a **key** to access data in a dictionary instead of a numerical index?</li>
+            <li>Write the Python code to add a new key-value pair, `"city": "Chennai"`, to an existing dictionary named `user_profile`.</li>
+            <li>If you try to add a new key-value pair to a dictionary, but the key already exists, what happens?</li>
+        </ol>
+    </article>
+    <article id="py-modules" class="concept">
+        <div class="breadcrumb">Track 2 · Level 6 · 6.1</div>
+        <h2>📦 Modules, Packages & Standard Library</h2>
+        <p class="tagline">Modules are single Python files; packages are collections of modules. Together, they allow code organization and reuse.</p>
+
+        <div class="badge-row">
+            <span class="badge">Organization</span>
+            <span class="badge">Reusability</span>
+            <span class="badge">Standard Library</span>
+        </div>
+
+        ---
+
+        <h3>The Structure of Python Code 📂</h3>
+        <ul>
+            <li>**Module:** A simple Python file (`.py`) containing code (functions, classes, variables). When you run `import my_file`, `my_file.py` becomes a module.</li>
+            <li>**Package:** A directory containing multiple modules and an indicator file (historically `__init__.py`). Packages allow you to structure your code into namespaces (e.g., `ecommerce/billing/tax.py`). </li>
+            <li>**Standard Library:** A vast collection of modules that come pre-installed with every Python installation (e.g., `math`, `datetime`, `os`).</li>
+        </ul>
+
+        <h3>Importing Code</h3>
+        <p>The `import` statement brings external code into your current file, allowing you to use its definitions.</p>
+
+        <h4>Python Code Example: Importing Methods</h4>
+        <pre><code>
+# 1. Import the entire module:
+import math 
+area = math.pi * (5 ** 2) 
+
+# 2. Import specific items:
+from math import sqrt, ceil 
+result = sqrt(25) # No need for the 'math.' prefix
+
+# 3. Create an alias (short name) for the module:
+import numpy as np 
+# You now use 'np' instead of 'numpy'
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world analogy – Team Specialization:</strong><br />
+            <p>
+                Imagine building a skyscraper. Instead of everyone writing code for plumbing, electricity, and structural integrity in one file, you hire specialized teams:
+            </p>
+            <ul>
+                <li>**Plumbing Team (Module):** `import plumbing`</li>
+                <li>**Structural Team (Module):** `import structure`</li>
+            </ul>
+            <p>You access their functions using the module name (e.g., `plumbing.install_pipe()`).</p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (6.1)</h3>
+        <ol>
+            <li>What is the difference between a **module** and a **package** in terms of file structure?</li>
+            <li>If you use `from random import randint`, why is it wrong to call the function as `random.randint()` later in your code?</li>
+            <li>Why is the Python Standard Library so important to developers?</li>
+        </ol>
+    </article>
+
+    <article id="py-datetime" class="concept">
+        <div class="breadcrumb">Track 2 · Level 6 · 6.2</div>
+        <h2>🕰️ Dates & Times (The `datetime` Module)</h2>
+        <p class="tagline">The standard `datetime` module provides classes to manage points in time, durations, and formatting, essential for logging and scheduling.</p>
+
+        <div class="badge-row">
+            <span class="badge">Time Tracking</span>
+            <span class="badge">Scheduling</span>
+            <span class="badge">Formatting</span>
+        </div>
+
+        ---
+
+        <h3>Key `datetime` Classes</h3>
+        <p>The module provides distinct classes for different temporal concepts:</p>
+        <ul>
+            <li>**`date`**: Stores year, month, and day.</li>
+            <li>**`time`**: Stores hour, minute, second, microsecond.</li>
+            <li>**`datetime`**: Stores both date and time (the most commonly used).</li>
+            <li>**`timedelta`**: Represents a duration, or the difference between two `datetime` objects.</li>
+        </ul>
+
+        <h4>Python Code Example: Calculating Duration</h4>
+        <pre><code>
+from datetime import datetime, timedelta
+
+# Get the current date and time
+start_time = datetime.now() 
+
+# Define a deadline (example: 10 days from now)
+deadline = start_time + timedelta(days=10)
+
+# Calculate the difference between two datetime objects
+time_elapsed = datetime.now() - start_time
+
+print(f"Time elapsed: {time_elapsed.seconds} seconds")
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – OTP Expiration:</strong><br />
+            <p>
+                When a server generates a One-Time Password (OTP), it records the exact time:
+            </p>
+            <pre><code>
+otp_issue_time = datetime.now()
+expiry_time = otp_issue_time + timedelta(minutes=5)
+# When the user enters the OTP, the server checks:
+# if datetime.now() < expiry_time: OTP is valid
+            </code></pre>
+            <p>This is crucial for secure, time-sensitive access control.</p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (6.2)</h3>
+        <ol>
+            <li>If you subtract one `datetime` object from another, what type of object is the result?</li>
+            <li>What `datetime` class would you use if you only needed to store a person's birthday and not the time they were born?</li>
+            <li>Write the Python code to import only the `datetime` class from the `datetime` module.</li>
+        </ol>
+    </article>
+
+    <article id="py-os" class="concept">
+        <div class="breadcrumb">Track 2 · Level 6 · 6.3</div>
+        <h2>💾 OS & File System (The `os` Module)</h2>
+        <p class="tagline">The `os` module provides a way to interact with the underlying operating system (OS), managing files, folders, and environment variables.</p>
+
+        <div class="badge-row">
+            <span class="badge">System Access</span>
+            <span class="badge">File Paths</span>
+            <span class="badge">Cross-Platform</span>
+        </div>
+
+        ---
+
+        <h3>Interacting with the OS</h3>
+        <p>The `os` module abstracts OS-specific functions, making your Python code run the same whether on Windows, macOS, or Linux.</p>
+
+        <h3>Common `os` Functions</h3>
+        <ul>
+            <li>`os.getcwd()`: Returns the Current Working Directory (where the script is running).</li>
+            <li>`os.listdir(path)`: Returns a list of all files and folders in the given path.</li>
+            <li>`os.mkdir(name)`: Creates a new directory (folder).</li>
+            <li>`os.remove(path)`: Deletes a file.</li>
+            <li>`os.path.join(...)`: Safely joins path components, handling OS-specific separators (`/` vs `\`).</li>
+        </ul>
+
+        <h4>Python Code Example: File Management</h4>
+        <pre><code>
+import os
+
+folder_name = "reports"
+file_to_create = "january.txt"
+
+# Create folder if it doesn't exist
+if not os.path.exists(folder_name):
+    os.mkdir(folder_name)
+
+# Create a safe, OS-independent file path
+file_path = os.path.join(folder_name, file_to_create)
+
+# Example: creating and writing a file
+with open(file_path, "w") as f:
+    f.write("Monthly data here.")
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Automated Backup Script:</strong><br />
+            <p>
+                A backup script runs weekly. It uses `os.listdir()` to see which files changed, `os.path.join()` to build the new path, and file I/O operations to copy the data to a remote folder. The use of `os.path` ensures the script works on any computer regardless of its operating system.
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (6.3)</h3>
+        <ol>
+            <li>Why is it better practice to use `os.path.join('folder', 'file.txt')` rather than `'folder/' + 'file.txt'`?</li>
+            <li>If you want to view all the files in your current working directory, which function from the `os` module should you use?</li>
+            <li>What is the danger of using `os.remove()` in a script?</li>
+        </ol>
+    </article>
+
+    <article id="py-third-party" class="concept">
+        <div class="breadcrumb">Track 2 · Level 6 · 6.4</div>
+        <h2>🌐 Third-party Packages & Management (`pip`)</h2>
+        <p class="tagline">Third-party packages are external modules created by the community, significantly expanding Python's capabilities, managed via the `pip` tool.</p>
+
+        <div class="badge-row">
+            <span class="badge">Community Driven</span>
+            <span class="badge">PyPI</span>
+            <span class="badge">pip Installer</span>
+        </div>
+
+        ---
+
+        <h3>The Python Package Index (PyPI)</h3>
+        <p>
+            The **Python Package Index (PyPI)** is the official third-party software repository for Python. It hosts thousands of packages (libraries) that developers can download and use.
+        </p>
+
+        <h3>The Role of `pip`</h3>
+        <p>
+            **`pip`** (which stands for "Pip Installs Packages" or "Preferred Installer Program") is the command-line tool used to install, manage, and uninstall these packages from PyPI.
+        </p>
+
+        <h4>Terminal Command Examples</h4>
+        <pre><code>
+# 1. Installation: Downloads and installs the package (e.g., NumPy)
+pip install numpy
+
+# 2. Uninstallation: Removes the package
+pip uninstall numpy
+
+# 3. Listing installed packages
+pip list
+
+# 4. Saving package dependencies to a file (for project sharing)
+pip freeze > requirements.txt
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – External Libraries:</strong><br />
+            <ul>
+                <li>**`Requests`:** For making HTTP requests (interacting with websites/APIs).</li>
+                <li>**`Django` / `Flask`:** For building web applications.</li>
+                <li>**`Pandas` / `NumPy`:** For data science and advanced numerical processing.</li>
+            </ul>
+            <p>You rely on these external packages to avoid writing complex code from scratch.</p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (6.4)</h3>
+        <ol>
+            <li>What is the official repository for Python third-party packages?</li>
+            <li>What is the primary function of the `pip` tool?</li>
+            <li>Why is the command `pip freeze > requirements.txt` necessary before sharing a project with another developer?</li>
+        </ol>
+    </article>
+
+    <article id="py-requests" class="concept">
+        <div class="breadcrumb">Track 2 · Level 6 · 6.5</div>
+        <h2>🕸️ Accessing Internet – Requests & BeautifulSoup</h2>
+        <p class="tagline">The `requests` library handles making HTTP calls (web access), and `BeautifulSoup` (or `bs4`) handles parsing the resulting HTML/XML content.</p>
+
+        <div class="badge-row">
+            <span class="badge">HTTP</span>
+            <span class="badge">Web Scraping</span>
+            <span class="badge">Data Extraction</span>
+        </div>
+
+        ---
+
+        <h3>`requests` for HTTP</h3>
+        <p>
+            The `requests` library simplifies the process of making network requests (like opening a webpage) that your browser does automatically. It handles common methods like `GET` (fetch data) and `POST` (send data).
+        </p>
+        
+        <h3>`BeautifulSoup` for Parsing</h3>
+        <p>
+            **BeautifulSoup** is a library that takes messy HTML or XML and turns it into a Python object tree that is easy to navigate and search. This process is called **Web Scraping**.
+        </p>
+
+        <h4>Python Code Example: Web Scraping</h4>
+        <pre><code>
+# 1. Install necessary libraries
+# pip install requests beautifulsoup4
+
+import requests
+from bs4 import BeautifulSoup
+
+url = "http://example.com"
+resp = requests.get(url) 
+
+# Check for successful response (status 200)
+if resp.status_code == 200:
+    # 2. Parse the HTML content
+    soup = BeautifulSoup(resp.text, "html.parser")
+    
+    # 3. Extract data (e.g., the title tag content)
+    page_title = soup.title.text 
+    
+    print(f"Title: {page_title}")
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world example – Price Tracker:</strong><br />
+            <p>
+                You can write a script using `requests` and `BeautifulSoup` to visit an e-commerce site, find the current price of a product by inspecting the HTML structure, and store it in a database. This allows you to track price changes over time.
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (6.5)</h3>
+        <ol>
+            <li>Which of the two libraries, `requests` or `BeautifulSoup`, is responsible for fetching the raw HTML content from a URL?</li>
+            <li>What does the HTTP status code `200` generally indicate when using `requests.get()`?</li>
+            <li>If you successfully parse a webpage, what is the key benefit of converting the raw HTML string into a `BeautifulSoup` object?</li>
+        </ol>
+    </article>
+
+    <article id="py-jupyter" class="concept">
+        <div class="breadcrumb">Track 2 · Level 6 · 6.6</div>
+        <h2>💻 IPython & Jupyter Notebooks</h2>
+        <p class="tagline">Jupyter provides an interactive computing environment that mixes code execution, live output, descriptive text, and visualizations.</p>
+
+        <div class="badge-row">
+            <span class="badge">Interactive</span>
+            <span class="badge">Data Science</span>
+            <span class="badge">Documentation</span>
+        </div>
+
+        ---
+
+        <h3>The Jupyter Ecosystem</h3>
+        <p>
+            A **Jupyter Notebook** is a document composed of **cells**. Cells can contain:
+        </p>
+        <ul>
+            <li>**Code:** Executable code (e.g., Python) that runs live.</li>
+            <li>**Markdown:** Formatted text, headings, and explanations (used for documentation).</li>
+            <li>**Output:** The results of code execution (tables, graphs, text). </li>
+        </ul>
+        <p>
+            Jupyter (which stands for Julia, Python, and R) is heavily used in **data science, machine learning, and research** because it makes the process of experimentation and sharing reproducible research transparent.
+        </p>
+
+        <h3>IPython (Interactive Python)</h3>
+        <p>
+            IPython is the command-line kernel that powers Jupyter. It offers enhanced features over the standard Python interpreter, such as auto-completion, syntax highlighting, and magic commands (e.g., `%timeit` for measuring execution speed).
+        </p>
+
+        <div class="example-box">
+            <strong>Real-world example – Analyzing Data:</strong><br />
+            <p>
+                A data scientist loads a huge dataset (Pandas), writes a few lines of code to clean it, and then displays the result in a histogram (Matplotlib). All of this is documented in Markdown right above the corresponding code block within the same notebook, making the entire analysis process shareable and understandable.
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (6.6)</h3>
+        <ol>
+            <li>What are the two main types of "cells" that compose a Jupyter Notebook document?</li>
+            <li>Why is Jupyter the preferred tool for many data scientists compared to writing code in a standard `.py` file?</li>
+            <li>What is the relationship between the **IPython kernel** and a **Jupyter Notebook**?</li>
+        </ol>
+    </article>
+    <article id="oop-model" class="concept">
+        <div class="breadcrumb">Track 2 · Level 7 · 7.1</div>
+        <h2>🏗️ OOP: Modelling Real-World Objects (Classes & Objects)</h2>
+        <p class="tagline">Object-Oriented Programming (OOP) models software systems after real-world entities, bundling data and behavior together.</p>
+
+        <div class="badge-row">
+            <span class="badge">Fundamental</span>
+            <span class="badge">Blueprint</span>
+            <span class="badge">Instance</span>
+        </div>
+
+        ---
+
+        <h3>Class vs. Object 🧱</h3>
+        <p>
+            The core idea of OOP is centered around two concepts:
+        </p>
+        <ul>
+            <li>**Class (The Blueprint):** A class is a **template** or a **blueprint** for creating objects. It defines the structure (data/attributes) and the actions (methods/functions) that all objects of that type will possess. A class does not take up memory for data until an object is created.</li>
+            <li>**Object (The Instance):** An object is a concrete **instance** of a class. When an object is created, memory is allocated to store the specific values of its attributes. </li>
+        </ul>
+        
+        <h4>Components of an Object</h4>
+        <ol>
+            <li>**Attributes (Data):** Variables that describe the state or properties of the object (e.g., a Car object has `color`, `speed`, and `model`).</li>
+            <li>**Methods (Behavior):** Functions defined within the class that define the actions the object can perform (e.g., a Car object can `start()`, `accelerate()`, or `brake()`).</li>
+        </ol>
+
+        <h4>Python Example: Modelling a Student</h4>
+        <pre><code>
+class Student:
+    # Attributes defined upon creation (the data)
+    def __init__(self, name, reg_no):
+        self.name = name
+        self.reg_no = reg_no
+        self.is_enrolled = True
+        
+    # Method (the behavior)
+    def check_status(self):
+        return f"{self.name} is enrolled: {self.is_enrolled}"
+
+# Creating two distinct objects (instances) from the Student class
+s1 = Student("Abhiram K", "22EC123")
+s2 = Student("Priya R", "22ME456")
+
+print(s1.check_status()) # Output: Abhiram K is enrolled: True
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world analogy – Cookie Cutter:</strong><br />
+            <p>
+                The **Class** is the **cookie cutter** (the mold that defines the shape). The **Object** is the **actual cookie** (a tangible instance with unique characteristics like flavor, frosting, and a specific location). You can create hundreds of cookies (objects) from one cutter (class).
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (7.1)</h3>
+        <ol>
+            <li>**Concept Check:** Explain why a **class** can be created only once, but **objects** of that class can be created many times.</li>
+            <li>**Real-life Application:** For a banking system, if the **Class** is `Account`, list two specific **attributes** and two specific **methods** that an `Account` object would need.</li>
+            <li>**Code Simulation:** If you define a class `Dog` with an attribute `age`, and you create two objects, `dog1` and `dog2`, can `dog1.age` and `dog2.age` hold different values? Why or why not?</li>
+        </ol>
+    </article>
+
+    <article id="oop-abstraction" class="concept">
+        <div class="breadcrumb">Track 2 · Level 7 · 7.2</div>
+        <h2>👤 OOP: Abstraction</h2>
+        <p class="tagline">Abstraction is the concept of showing only essential information to the user and hiding the complex implementation details.</p>
+
+        <div class="badge-row">
+            <span class="badge">Hiding Complexity</span>
+            <span class="badge">Focus on 'What'</span>
+            <span class="badge">Interface</span>
+        </div>
+
+        ---
+
+        <h3>The Principle of Hiding Details</h3>
+        <p>
+            The goal of abstraction is to simplify interaction. When a user or another part of the program uses an object, they shouldn't need to know the detailed inner workings of its methods—just the expected input and output.
+        </p>
+        
+        <h4>How Abstraction is Achieved:</h4>
+        <ol>
+            <li>**Interfaces (Public Methods):** Providing a simple, clear set of methods (the public interface) that the user can interact with.</li>
+            <li>**Hiding Logic:** Keeping complex, helper methods or data manipulation logic private or internal to the class.</li>
+        </ol>
+
+        <h4>Python Example: The `calculate_tax` Method</h4>
+        <pre><code>
+class Billing:
+    # Public method: user just calls this
+    def calculate_total_bill(self, items):
+        tax = self._calculate_tax(items) # Calls hidden internal method
+        # ... logic to add items and tax ...
+        return total
+
+    # Hidden/Private method: internal calculation detail
+    def _calculate_tax(self, items): 
+        # 50 lines of complex tax law logic here...
+        return tax_amount
+        </code></pre>
+        <p class="note">In Python, we often use a single underscore (`_`) prefix for methods or attributes (`_calculate_tax`) to indicate they are intended to be private or internal, relying on convention rather than strict enforcement.</p>
+
+        <div class="example-box">
+            <strong>Real-world analogy – ATM (Automated Teller Machine):</strong><br />
+            <p>
+                When you press the "Withdraw Cash" button:
+            </p>
+            <ul>
+                <li>**You See (Interface):** Simple screen prompts (Enter amount, Confirm).</li>
+                <li>**You Don't See (Hidden Logic):** The network communication with the bank server, the complex security checks, the mechanism for counting and dispensing notes, or the database update query.</li>
+            </ul>
+            <p>The ATM abstracts the complex banking process into a few simple button clicks.</p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (7.2)</h3>
+        <ol>
+            <li>**Define:** If abstraction means showing only the essential, what are the "essentials" that a software class must show to the outside world?</li>
+            <li>**Application:** You are writing a class `EmailService`. Which method, `send_message(recipient, body)`, or `_validate_server_auth()`, should be considered the primary **abstracted interface**?</li>
+            <li>**Critical Thinking:** How does abstraction help a team of developers work together more efficiently on a large project?</li>
+        </ol>
+    </article>
+
+    <article id="oop-polymorphism" class="concept">
+        <div class="breadcrumb">Track 2 · Level 7 · 7.3</div>
+        <h2>🎭 OOP: Polymorphism</h2>
+        <p class="tagline">Polymorphism means "many forms." It is the ability of an object or method to take on multiple forms or behave differently based on the context.</p>
+
+        <div class="badge-row">
+            <span class="badge">Many Forms</span>
+            <span class="badge">Method Overriding</span>
+            <span class="badge">Operator Overloading</span>
+        </div>
+
+        ---
+
+        <h3>The Power of Consistency 🔄</h3>
+        <p>
+            Polymorphism allows a single interface (method name) to be used across various types of objects, where each type implements the behavior in its own specific way.
+        </p>
+
+        <h4>Two Main Types:</h4>
+        <ol>
+            <li>**Method Overriding (Inheritance-based):** A child class provides a new implementation for a method that is already defined in its parent class. The method signature remains the same, but the logic changes.</li>
+            <li>**Operator Overloading (Syntax-based):** Giving a standard operator (like `+`, `*`, or `==`) different meanings depending on the datatypes (operands) it acts upon.</li>
+        </ol>
+
+        <h4>Python Example: The `sound()` Method</h4>
+        <pre><code>
+class Dog:
+    def sound(self):
+        return "Woof!"
+
+class Cat:
+    def sound(self):
+        return "Meow!"
+
+# A function can call 'sound()' without knowing the object type
+def make_it_speak(animal):
+    return animal.sound()
+
+dog_obj = Dog()
+cat_obj = Cat()
+
+print(make_it_speak(dog_obj)) # Output: Woof!
+print(make_it_speak(cat_obj)) # Output: Meow!
+        </code></pre>
+        <p class="note">The `make_it_speak` function is polymorphic; it works with any object that has a `sound()` method, regardless of the object's actual class.</p>
+
+        <div class="example-box">
+            <strong>Real-world analogy – The "Print" Command:</strong><br />
+            <p>
+                In a computer application, the **"Print"** command is polymorphic.
+            </p>
+            <ul>
+                <li>If you click "Print" on a **Document**, it prints text.</li>
+                <li>If you click "Print" on an **Image**, it prints pixels and colors.</li>
+                <li>If you click "Print" on a **3D Model**, it sends instructions to a 3D printer.</li>
+            </ul>
+            <p>The interface is the same, but the object determines the action.</p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (7.3)</h3>
+        <ol>
+            <li>**Distinguish:** Explain how Polymorphism is used when the `+` operator is used to calculate $5 + 5$ (addition) versus `"hello" + "world"` (concatenation).</li>
+            <li>**Scenario:** You have a base class `Employee` and a child class `Manager`. Both classes have a method `get_bonus()`. If `Manager` implements `get_bonus()` to return a larger amount, what OOP concept is being used?</li>
+            <li>**Critique:** Why is polymorphism considered essential for building flexible and scalable software systems?</li>
+        </ol>
+    </article>
+
+    <article id="oop-encap" class="concept">
+        <div class="breadcrumb">Track 2 · Level 7 · 7.4</div>
+        <h2>🛡️ OOP: Encapsulation</h2>
+        <p class="tagline">Encapsulation is the mechanism of bundling data (attributes) and the methods (functions) that operate on that data into a single unit (the class), restricting direct access to the internal state.</p>
+        
+
+        <div class="badge-row">
+            <span class="badge">Data Hiding</span>
+            <span class="badge">Getter/Setter</span>
+            <span class="badge">Security</span>
+        </div>
+
+        ---
+
+        <h3>Data Integrity and Control 🔒</h3>
+        <p>
+            The main purpose of encapsulation is **data integrity**. By making attributes private (or protected), you prevent them from being modified directly by external code. Instead, all changes must go through controlled, public methods (often called **Getters** and **Setters**).
+        </p>
+
+        <h4>Benefits of Encapsulation:</h4>
+        <ul>
+            <li>**Control:** Allows you to add validation logic to Setters (e.g., ensuring a `temperature` value is never below absolute zero).</li>
+            <li>**Flexibility:** Allows you to change the internal data structure without affecting the external code that uses the public methods.</li>
+            <li>**Security:** Protects the object's state from accidental or unauthorized external changes.</li>
+        </ul>
+
+        <h4>Python Example: Controlled Access (using convention)</h4>
+        <pre><code>
+class BankAccount:
+    def __init__(self, initial_balance):
+        # The balance is 'private' by convention (prefixed with _)
+        self._balance = initial_balance 
+
+    # Getter method to retrieve the balance
+    def get_balance(self):
+        return self._balance
+
+    # Setter method to modify the balance with validation
+    def deposit(self, amount):
+        if amount > 0:
+            self._balance += amount
+        else:
+            raise ValueError("Deposit must be positive.")
+
+acc = BankAccount(100)
+# acc._balance = -500  # Discouraged (violates encapsulation)
+acc.deposit(50)       # Controlled change
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world analogy – Car Engine:</strong><br />
+            <p>
+                The car's engine is encapsulated within the hood.
+            </p>
+            <ul>
+                <li>**Engine Components (Data):** Hidden and protected.</li>
+                <li>**Accelerator/Brake Pedals (Methods):** Public, controlled interface used to change the engine's state (speed).</li>
+            </ul>
+            <p>You cannot directly manipulate the pistons; you must use the controlled interface (the pedals).</p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (7.4)</h3>
+        <ol>
+            <li>**Data Integrity:** Why is using a Setter method (like `set_age(new_age)`) considered safer than allowing direct access to an attribute (like `user.age = 500`)?</li>
+            <li>**Relationship:** Explain the difference between **Encapsulation** and **Abstraction**. (Hint: One is about *structure*, the other is about *hiding*).</li>
+            <li>**Reflect:** In the `BankAccount` example, what validation could you add to a `withdraw` method to enforce encapsulation and protect the account's state?</li>
+        </ol>
+    </article>
+
+    <article id="oop-inherit" class="concept">
+        <div class="breadcrumb">Track 2 · Level 7 · 7.5</div>
+        <h2>👪 OOP: Inheritance</h2>
+        <p class="tagline">Inheritance is a mechanism where a new class (child/subclass) derives properties and behavior from an existing class (parent/superclass), promoting code reuse.</p>
+        
+
+        <div class="badge-row">
+            <span class="badge">Is-A Relationship</span>
+            <span class="badge">Code Reuse</span>
+            <span class="badge">Hierarchy</span>
+        </div>
+
+        ---
+
+        <h3>The "Is-A" Relationship</h3>
+        <p>
+            Inheritance establishes a hierarchical relationship, often called the **"is-a"** relationship. (e.g., A Dog **is a** Mammal; a Car **is a** Vehicle). The child class automatically gets all the non-private attributes and methods of the parent class.
+        </p>
+
+        <h4>Key Terms:</h4>
+        <ul>
+            <li>**Superclass / Parent Class:** The class being inherited from.</li>
+            <li>**Subclass / Child Class:** The class that inherits from the parent.</li>
+            <li>**Method Overriding (revisit):** The child class can change the logic of an inherited method (Polymorphism).</li>
+            <li>**`super()`:** A keyword used in the child class to call methods or constructors of the parent class.</li>
+        </ul>
+
+        <h4>Python Example: Vehicle Hierarchy</h4>
+        <pre><code>
+class Vehicle: # Parent Class
+    def __init__(self, wheels):
+        self.wheels = wheels
+        self.engine_on = False
+
+    def start(self):
+        self.engine_on = True
+        return "Engine started."
+
+class Car(Vehicle): # Child Class (inherits from Vehicle)
+    def __init__(self, color):
+        # Call the parent's constructor
+        super().__init__(wheels=4) 
+        self.color = color
+
+    # Overriding the parent's method (Polymorphism)
+    def start(self):
+        parent_status = super().start()
+        return f"{parent_status} Ready to drive the {self.color} car!"
+
+my_car = Car("Red")
+print(my_car.start()) # Uses the Car's overridden start method
+print(my_car.wheels)  # Inherited attribute: 4
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world analogy – Species Classification:</strong><br />
+            <p>
+                In biology, this is the Linnaean system:
+            </p>
+            <ul>
+                <li>**Animal (Parent):** Has properties like `has_legs`, `eats()`.</li>
+                <li>**Mammal (Child):** Inherits all properties from Animal, but adds new properties like `produces_milk()`.</li>
+                <li>**Dog (Grandchild):** Inherits all properties from Mammal, but adds properties like `barks()`.</li>
+            </ul>
+            <p>Each child class reuses the base functionality and specializes it.</p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (7.5)</h3>
+        <ol>
+            <li>**Efficiency:** How does Inheritance help reduce the amount of code you have to write?</li>
+            <li>**Relationship Test:** Determine if the following relationships are correctly modeled as inheritance: a) A Monitor **is-a** Computer. b) A Square **is-a** Shape.</li>
+            <li>**Code Usage:** Why is the `super().__init__(...)` call often necessary when defining the constructor (`__init__`) in a child class?</li>
+        </ol>
+    </article>
+    <article id="py-classes" class="concept">
+        <div class="breadcrumb">Track 2 · Level 8 · 8.1</div>
+        <h2>🐍 Python: Classes & Objects</h2>
+        <p class="tagline">Implementing the blueprint: Python classes define the structure using the `class` keyword and the `__init__` constructor method.</p>
+
+        <div class="badge-row">
+            <span class="badge">Implementation</span>
+            <span class="badge">`__init__` (Constructor)</span>
+            <span class="badge">`self` Parameter</span>
+        </div>
+
+        ---
+
+        <h3>The Python Class Structure 📐</h3>
+        <p>
+            In Python, a **class** is defined using the `class` keyword. The most fundamental method in a class is the **constructor**, named `__init__`.
+        </p>
+        
+        <h4>The `__init__` Constructor</h4>
+        <p>
+            The `__init__` method is automatically called immediately after the object is created (instantiated). Its main purpose is to **initialize the object's attributes** with the values passed during object creation.
+        </p>
+
+        <h4>The `self` Parameter</h4>
+        <p>
+            Every method within a Python class, including `__init__`, must take the keyword **`self`** as its first parameter.
+        </p>
+        <ul>
+            <li>`self` is a reference to the **instance** of the class being operated on.</li>
+            <li>It allows you to access or modify attributes specific to that object (e.g., `self.balance`).</li>
+        </ul>
+
+        <h4>Python Code Example: A Simple Bank Account</h4>
+        <pre><code>
+class BankAccount:
+    # Constructor: Runs when BankAccount(...) is called
+    def __init__(self, owner, balance=0):
+        self.owner = owner     # Instance attribute 1
+        self.balance = balance # Instance attribute 2
+
+    # Method to perform a controlled action
+    def deposit(self, amount):
+        if amount > 0:
+            self.balance += amount
+            print(f"Deposited {amount}. New balance: {self.balance}")
+        else:
+            print("Deposit amount must be positive.")
+
+# Creating objects
+account1 = BankAccount("Abhiram", 500) 
+account2 = BankAccount("Priya") # Uses default balance=0
+
+account1.deposit(200) # Calling a method on the object
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Analogy:</strong> When you call `BankAccount("Abhiram", 500)`, Python creates the object, calls `__init__` automatically, and passes the new object as the `self` argument.
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (8.1)</h3>
+        <ol>
+            <li>**Code Question:** Why does the `__init__` method only run once per object, even if you call other methods on that object multiple times?</li>
+            <li>**Conceptual Question:** If you remove the `self` parameter from the `deposit` method, what kind of error would Python raise when you try to call `account1.deposit(100)`?</li>
+            <li>**Coding Task:** Write a simple Python class named `Book` with an `__init__` method that takes `title` and `author` as parameters and initializes two instance attributes.</li>
+        </ol>
+    </article>
+
+    ---
+
+    <article id="py-attr-methods" class="concept">
+        <div class="breadcrumb">Track 2 · Level 8 · 8.2</div>
+        <h2>📝 Instance vs. Class Attributes & Methods</h2>
+        <p class="tagline">Understanding the difference between data specific to an object (instance) and data shared across all objects (class).</p>
+
+        <div class="badge-row">
+            <span class="badge">Instance Data</span>
+            <span class="badge">Shared Data</span>
+            <span class="badge">`@classmethod`</span>
+        </div>
+
+        ---
+
+        <h3>Instance Attributes vs. Class Attributes</h3>
+        <p>
+            The way you define attributes determines whether they belong to the individual object or the entire class.
+        </p>
+        <ul>
+            <li>**Instance Attribute:** Defined inside `__init__` using `self.name`. Holds data unique to each object (e.g., `account1.balance = 700`).</li>
+            <li>**Class Attribute:** Defined directly inside the class body, outside of any methods. Holds data shared by all instances (e.g., a universal tax rate).</li>
+        </ul>
+
+        <h4>Python Code Example: Shared Data</h4>
+        <pre><code>
+class Item:
+    # Class Attribute (Shared by all Item objects)
+    TAX_RATE = 0.05 
+
+    def __init__(self, price):
+        self.price = price
+
+    # Method to use the shared Class Attribute
+    def calculate_tax(self):
+        return self.price * Item.TAX_RATE # Access via Class Name
+
+item1 = Item(100)
+item2 = Item(200)
+
+print(f"Item 1 tax: {item1.calculate_tax()}")
+print(f"Shared rate: {Item.TAX_RATE}")
+        </code></pre>
+
+        <h3>Class Methods (`@classmethod`)</h3>
+        <p>
+            A **class method** is bound to the class and not the instance. It receives the class itself as the first argument, conventionally named **`cls`**. It's often used as an alternative constructor or for factory methods.
+        </p>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (8.2)</h3>
+        <ol>
+            <li>**Conceptual Question:** If you change `item1.TAX_RATE = 0.10`, will `item2.TAX_RATE` also change? Why or why not? (Hint: Think about whether the attribute is accessed via the instance or the class.)</li>
+            <li>**Coding Task:** Modify the `Item` class above. Add a `classmethod` called `from_discounted_price` that takes a `discounted_price` and a `discount_percent` and returns a new `Item` object initialized with the original price.</li>
+            <li>**Real-life Application:** In a company system, should the `employee_ID` be an **instance attribute** or a **class attribute**? Why?</li>
+        </ol>
+    </article>
+
+    ---
+
+    <article id="py-errors" class="concept">
+        <div class="breadcrumb">Track 2 · Level 8 · 8.3</div>
+        <h2>❌ Errors & Exceptions (Try-Except)</h2>
+        <p class="tagline">Exceptions are events detected during program execution that disrupt the normal flow, requiring robust handling via `try`, `except`, and `finally`.</p>
+        
+
+        <div class="badge-row">
+            <span class="badge">Runtime Error</span>
+            <span class="badge">Graceful Failure</span>
+            <span class="badge">`try`/`except`</span>
+        </div>
+
+        ---
+
+        <h3>Handling Errors with Try-Except</h3>
+        <p>
+            When an error occurs, Python raises an **exception** (e.g., `ValueError`, `ZeroDivisionError`). Using a `try...except` block allows your program to "catch" these errors and execute alternative, recovery code instead of crashing.
+        </p>
+
+        <h4>Key Blocks:</h4>
+        <ul>
+            <li>**`try`:** The code block where the exception might occur.</li>
+            <li>**`except`:** The code block that executes only if the named exception is raised in the `try` block.</li>
+            <li>**`finally` (Optional):** The code block that **always** executes, regardless of whether an exception occurred or not (useful for cleanup).</li>
+        </ul>
+
+        <h4>Python Code Example: Zero Division Prevention</h4>
+        <pre><code>
+def safe_divide(numerator, denominator):
+    try:
+        result = numerator / denominator
+        return result
+    except ZeroDivisionError:
+        # Code to execute if a division by zero occurs
+        print("Error: Cannot divide by zero.")
+        return None
+    except TypeError:
+        # Code to handle if non-numeric types are used
+        print("Error: Operands must be numbers.")
+        return None
+    finally:
+        print("Division attempt complete.")
+
+print(safe_divide(10, 2))  # Normal execution
+print("---")
+print(safe_divide(10, 0))  # Handles ZeroDivisionError
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-life Application: Validating User Input</strong><br />
+            <p>
+                When taking user input for a number, the user might accidentally enter text. The `int()` conversion will raise a `ValueError`. You use `try-except` to prompt the user to try again instead of crashing the program.
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (8.3)</h3>
+        <ol>
+            <li>**Purpose:** What is the primary role of the `finally` block in exception handling, and when is it executed?</li>
+            <li>**Code Question:** Write a Python `try-except` block to open a file named `"data.txt"`. Catch the `FileNotFoundError` specifically, and print a user-friendly message if the file is missing.</li>
+            <li>**Scenario:** You have a function that reads data from a dictionary using a key provided by the user. Which specific Python exception should you anticipate and handle if the key is incorrect?</li>
+        </ol>
+    </article>
+
+    ---
+
+    <article id="py-abstract" class="concept">
+        <div class="breadcrumb">Track 2 · Level 8 · 8.4</div>
+        <h2>👻 Abstract Classes & Methods</h2>
+        <p class="tagline">Abstract classes define a common interface but cannot be instantiated. They force child classes to implement required methods.</p>
+
+        <div class="badge-row">
+            <span class="badge">Uninstantiable</span>
+            <span class="badge">Interface Enforcement</span>
+            <span class="badge">`ABC` Module</span>
+        </div>
+
+        ---
+
+        <h3>Enforcing an Interface (Contract)</h3>
+        <p>
+            An **Abstract Class** is a class designed only to be inherited from, not to create objects directly. It often contains one or more **Abstract Methods**, which have a declaration (name, parameters) but no body (no implementation).
+        </p>
+        <ul>
+            <li>**Requirement:** Any non-abstract class that inherits from an abstract class **must** provide a concrete implementation for all inherited abstract methods.</li>
+            <li>**Mechanism:** In Python, this is achieved using the `ABC` (Abstract Base Class) module and the `@abstractmethod` decorator.</li>
+        </ul>
+
+        <h4>Python Code Example: Enforcing a Payment Method</h4>
+        <pre><code>
+from abc import ABC, abstractmethod
+
+# Abstract Class: Defines the contract
+class Payment(ABC):
+    @abstractmethod
+    def pay(self, amount):
+        pass # No implementation here
+
+    @abstractmethod
+    def refund(self, amount):
+        pass
+
+# Concrete Class: Must implement 'pay' and 'refund'
+class CardPayment(Payment):
+    def pay(self, amount):
+        return f"Paid {amount} via Card."
+    
+    def refund(self, amount):
+        return f"Refunded {amount} to Card."
+
+# Attempting to create an object of the abstract class fails
+# p = Payment() # ERROR: Can't instantiate abstract class
+
+card = CardPayment()
+print(card.pay(100))
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-life Application: Plug and Play Systems</strong><br />
+            <p>
+                In a system that handles printers, the base class `Printer` would be abstract with an `@abstractmethod` called `print_document()`. Every specific printer model (Epson, HP, Canon) must inherit `Printer` and implement its own version of `print_document()`, ensuring every new printer plugged in meets the same base contract.
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (8.4)</h3>
+        <ol>
+            <li>**Conceptual Question:** If you remove the `@abstractmethod` decorator from the `refund` method in the `Payment` class, what happens when you try to create an object of `Payment`?</li>
+            <li>**Enforcement:** What error would be raised if the `CardPayment` class failed to implement the `refund` method?</li>
+            <li>**Coding Task:** Define an abstract class named `DataSource` with one abstract method `fetch_data()`. Create a concrete child class `DatabaseSource` that implements this method to print "Fetching data from SQL database."</li>
+        </ol>
+    </article>
+
+    ---
+
+    <article id="py-magic" class="concept">
+        <div class="breadcrumb">Track 2 · Level 8 · 8.5</div>
+        <h2>✨ Magic Methods (`__dunder__` Methods)</h2>
+        <p class="tagline">Magic methods (or dunder methods, short for double underscore) are special methods that allow your objects to interact with Python's built-in syntax and functions.</p>
+
+        <div class="badge-row">
+            <span class="badge">Dunder</span>
+            <span class="badge">Operator Overloading</span>
+            <span class="badge">Built-in Behavior</span>
+        </div>
+
+        ---
+
+        <h3>What are Dunder Methods? 🎩</h3>
+        <p>
+            Magic methods are what power Python's intuitive syntax, making objects behave like built-in types (e.g., allowing you to use `+` to add objects, or `len()` to get an object's size).
+        </p>
+
+        <h4>Common Magic Methods:</h4>
+        <ul>
+            <li>**`__init__`**: Constructor (already covered).</li>
+            <li>**`__str__`**: Defines how the object should be represented as a **readable string** (what `print(obj)` shows).</li>
+            <li>**`__repr__`**: Defines the official string representation, usually detailed and used for debugging/logging.</li>
+            <li>**`__add__`**: Overloads the `+` operator.</li>
+            <li>**`__len__`**: Overloads the `len()` function.</li>
+        </ul>
+
+        <h4>Python Code Example: Readable Output and Addition</h4>
+        <pre><code>
+class Vector:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    # Define how 'print()' displays the object
+    def __str__(self):
+        return f"Vector({self.x}, {self.y})"
+
+    # Overload the + operator (Polymorphism)
+    def __add__(self, other):
+        new_x = self.x + other.x
+        new_y = self.y + other.y
+        return Vector(new_x, new_y) # Returns a new Vector object
+
+v1 = Vector(1, 2)
+v2 = Vector(3, 4)
+
+v3 = v1 + v2 # Internally calls v1.__add__(v2)
+
+print(v3) # Output: Vector(4, 6)
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-life Application: Data Science Libraries</strong><br />
+            <p>
+                Libraries like **Pandas** use dunder methods extensively. When you use `df1 + df2` to add two dataframes, it's not normal addition; the `__add__` method has been overloaded to perform matrix addition, aligning columns and rows intelligently.
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (8.5)</h3>
+        <ol>
+            <li>**Syntax:** What is the special term used to refer to methods like `__init__` and `__str__`?</li>
+            <li>**Behavior:** If you define the `__len__` method in your class, what built-in Python function will now work correctly when passed an object of your class?</li>
+            <li>**Coding Task:** Write a simple class named `Score` with an attribute `value`. Implement the `__gt__` magic method (for greater than, `>`) so that `Score(10) > Score(5)` returns `True`.</li>
+        </ol>
+    </article>
+    <article id="py-iterators" class="concept">
+        <div class="breadcrumb">Track 2 · Level 9 · 9.1</div>
+        <h2>🔄 Iterators & Generators</h2>
+        <p class="tagline">Mechanisms for sequence traversal and efficient, on-demand generation of data, especially useful for large datasets.</p>
+        
+
+        <div class="badge-row">
+            <span class="badge">Memory Efficiency</span>
+            <span class="badge">Lazy Evaluation</span>
+            <span class="badge">`yield` Keyword</span>
+        </div>
+
+        ---
+
+        <h3>Iterators: The `__iter__` and `__next__` Methods</h3>
+        <p>
+            An **iterator** is an object that keeps track of its current position and knows how to compute the next element in a sequence. All sequence types (lists, strings, tuples) are *iterable*, meaning they can produce an iterator.
+        </p>
+        <ul>
+            <li>`iter()`: Called on an iterable (like a list) to return an iterator object.</li>
+            <li>`next()`: Called on the iterator to retrieve the next value in the sequence.</li>
+            <li>**Behind the scenes:** When a `for` loop runs, it implicitly calls `iter()` and repeatedly calls `next()`.</li>
+        </ul>
+
+        <h3>Generators: The Power of `yield` 💡</h3>
+        <p>
+            A **generator** is a function that returns an iterator. Instead of using `return` (which terminates the function and returns one value), a generator function uses the **`yield`** keyword.
+        </p>
+        <ul>
+            <li>**Lazy Evaluation:** Generators produce values one at a time, only when requested by `next()`. This saves vast amounts of memory when dealing with sequences that are too large to fit in RAM (e.g., streaming large files or infinite sequences).</li>
+            <li>**State Suspension:** When `yield` is executed, the function pauses, saves its state (local variables, instruction pointer), and sends the value. When `next()` is called again, it resumes exactly where it left off.</li>
+        </ul>
+
+        <h4>Python Code Example: Generator Function</h4>
+        <pre><code>
+def countdown(n):
+    print("Starting countdown...")
+    while n > 0:
+        yield n # Pauses here, returns n, saves state
+        n -= 1
+    print("Countdown finished.")
+
+# Creating the generator object (function hasn't run yet)
+timer = countdown(3) 
+
+# Requesting values one by one
+print(next(timer)) # Output: Starting countdown... \n 3
+print(next(timer)) # Output: 2
+# print(next(timer)) # Output: 1, then StopIteration error
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world Application: Processing Log Files</strong><br />
+            <p>
+                If you have a log file that is 50GB, reading it all into memory (a list) will crash your application. A generator function can `yield` one line of the log file at a time, allowing you to process the file line-by-line using minimal memory.
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (9.1)</h3>
+        <ol>
+            <li>**Memory Management:** If you call a function that returns a list of one million numbers versus a generator that yields one million numbers, which uses less memory and why?</li>
+            <li>**Code Question:** Write a generator function named `fibonacci` that yields the first 10 numbers in the Fibonacci sequence (0, 1, 1, 2, 3, 5, ...).</li>
+            <li>**Conceptual Question:** What exception is automatically raised by the Python runtime when a generator function has no more values to yield?</li>
+            <li>**Real-life Question:** How would a video streaming service benefit from using a generator to deliver large video segments to a user?</li>
+        </ol>
+    </article>
+
+    ---
+
+    <article id="py-clean-code" class="concept">
+        <div class="breadcrumb">Track 2 · Level 9 · 9.2</div>
+        <h2>🧼 Writing Clean Python Code (PEP 8)</h2>
+        <p class="tagline">Adhering to community coding standards is vital for collaboration, maintainability, and code professionalism.</p>
+
+        <div class="badge-row">
+            <span class="badge">Standardization</span>
+            <span class="badge">Readability</span>
+            <span class="badge">Maintainability</span>
+        </div>
+
+        ---
+
+        <h3>PEP 8: The Python Style Guide</h3>
+        <p>
+            **PEP 8** (Python Enhancement Proposal 8) is the style guide for Python code. It is a set of conventions about how Python code should be formatted to maximize readability.
+        </p>
+
+        <h3>Key Principles of Clean Code</h3>
+        <ul>
+            <li>**Naming Conventions:**
+                <ul>
+                    <li>**Variables & Functions:** `snake_case` (e.g., `calculate_area`).</li>
+                    <li>**Classes:** `CapWords` or `PascalCase` (e.g., `CarModel`).</li>
+                    <li>**Constants:** `ALL_CAPS` (e.g., `MAX_ATTEMPTS`).</li>
+                </ul>
+            </li>
+            <li>**Whitespace:** Use 4 spaces for indentation. Limit lines to 79 characters. Use blank lines to separate functions and classes.</li>
+            <li>**Functions:** Functions should be small and do one thing well (Single Responsibility Principle).</li>
+            <li>**Comments:** Explain *why* the code does something, not *what* it does (if the code itself is clear).</li>
+            <li>**Docstrings:** Use docstrings (`"""..."""`) for documentation immediately after the function/class definition.</li>
+        </ul>
+
+        <h4>Python Code Example: PEP 8 Violations vs. Compliance</h4>
+        <pre><code>
+# Violation: Too many actions in one function
+def a(d):
+    # This function does calculation, formatting, and file saving
+    total = d * 1.2;
+    f = open('o.txt', 'w'); f.write(str(total)); f.close()
+
+# Compliance: PEP 8 Standard
+def calculate_vat_total(price: float) -> float:
+    """Calculates price including VAT."""
+    VAT_RATE = 0.12 # Constant should be ALL_CAPS
+    return price * (1 + VAT_RATE)
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world Application: Open-Source Contribution</strong><br />
+            <p>
+                If you submit code to a major Python project (like Django or Pandas), maintainers will reject your code outright if it does not follow PEP 8 standards, as inconsistent style makes the collective codebase impossible to maintain.
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (9.2)</h3>
+        <ol>
+            <li>**Code Question:** Correct the following variable names to comply with PEP 8 standards: `class_limit`, `Max_Value`, `CalculateTotal()`.</li>
+            <li>**Conceptual Question:** Why is the 79-character line limit suggested by PEP 8 still relevant in modern development with large monitors?</li>
+            <li>**Real-life Question:** If a function's code is complex, should the docstring explain *what* the function returns or *how* the function achieves that return value?</li>
+        </ol>
+    </article>
+
+    ---
+
+    <article id="py-scope" class="concept">
+        <div class="breadcrumb">Track 2 · Level 9 · 9.3</div>
+        <h2>📍 Local & Global Variables (Scope)</h2>
+        <p class="tagline">Scope defines the region of a program where a variable can be accessed, preventing unintended modifications.</p>
+
+        <div class="badge-row">
+            <span class="badge">LEGB Rule</span>
+            <span class="badge">Visibility</span>
+            <span class="badge">`global` Keyword</span>
+        </div>
+
+        ---
+
+        <h3>The LEGB Rule (Scope Resolution)</h3>
+        <p>
+            When Python looks for a variable name, it follows the **LEGB** rule (Local, Enclosing, Global, Built-in) in that order:
+        </p>
+        <ol>
+            <li>**Local:** The current function's scope.</li>
+            <li>**Enclosing:** For nested functions, the scope of the enclosing (outer) function.</li>
+            <li>**Global:** The top-level module scope (the current file).</li>
+            <li>**Built-in:** Names pre-defined in Python (e.g., `print`, `len`).</li>
+        </ol>
+
+        <h3>The `global` Keyword</h3>
+        <p>
+            If you need to **modify** a variable defined in the global scope from within a local function scope, you must explicitly use the **`global`** keyword. If you only **read** the global variable, the keyword is not needed.
+        </p>
+
+        <h4>Python Code Example: Scope and Modification</h4>
+        <pre><code>
+total_count = 0 # Global Scope
+
+def increment_count():
+    # If we modify 'total_count' without 'global', 
+    # Python creates a new LOCAL variable named 'total_count'
+    global total_count 
+    total_count += 1 
+    
+def display_count():
+    # Reading the global variable is fine without the 'global' keyword
+    print(f"Current count: {total_count}") 
+
+increment_count()
+increment_count()
+display_count() # Output: Current count: 2
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world Application: Configuration Settings</strong><br />
+            <p>
+                Configuration variables (like a database connection string or API keys) are often defined once in the global scope. Multiple functions need to **read** this data, but only a very specific function (e.g., `set_configuration()`) should be able to **modify** it, sometimes requiring the use of `global`.
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (9.3)</h3>
+        <ol>
+            <li>**Code Question:** In the `increment_count` function, what would be the value of the final output if the line `global total_count` was removed?</li>
+            <li>**Conceptual Question:** Under the LEGB rule, if a variable is defined in both the **Local** scope and the **Global** scope, which version will the local function use for reading?</li>
+            <li>**Coding Task:** Write a Python function `read_global(x)` that takes a local variable `x`, but also prints a global variable named `UNIVERSAL_ID`.</li>
+        </ol>
+    </article>
+
+    ---
+
+    <article id="py-cli" class="concept">
+        <div class="breadcrumb">Track 2 · Level 9 · 9.4</div>
+        <h2>💻 Command Line Applications (CLI)</h2>
+        <p class="tagline">Using Python scripts to run tasks directly from the terminal, leveraging the `sys` module for arguments.</p>
+
+        <div class="badge-row">
+            <span class="badge">Terminal Interface</span>
+            <span class="badge">`sys.argv`</span>
+            <span class="badge">Automation</span>
+        </div>
+
+        ---
+
+        <h3>Accessing Command Line Arguments</h3>
+        <p>
+            The `sys` module provides access to system-specific parameters and functions. The key element for CLI applications is **`sys.argv`**.
+        </p>
+        <ul>
+            <li>`sys.argv` is a **list** containing all the items passed on the command line.</li>
+            <li>`sys.argv[0]` is always the name of the script itself.</li>
+            <li>`sys.argv[1]` is the first argument passed by the user, and so on.</li>
+        </ul>
+
+        <h4>Execution Example (in Terminal)</h4>
+        <pre><code>
+$ python script.py file1.txt 50
+        </code></pre>
+        <p>In the script, `sys.argv` would be `['script.py', 'file1.txt', '50']`.</p>
+
+        <h4>Python Code Example: Reading Arguments</h4>
+        <pre><code>
+# Filename: process.py
+import sys
+
+if len(sys.argv) < 3:
+    print("Usage: python process.py <filename> <count>")
+    sys.exit(1) # Exit with error code
+
+file_name = sys.argv[1]
+try:
+    count = int(sys.argv[2])
+    print(f"Processing file: {file_name} for {count} records.")
+except ValueError:
+    print("Error: Count must be an integer.")
+    sys.exit(1)
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-life Application: Data Migration Tools</strong><br />
+            <p>
+                A development team creates a CLI tool to transfer data. They run it like: `$ python migrate.py --source=old_db --target=new_db`. This allows the script to be easily integrated into automated schedules (cron jobs) or triggered manually with specific parameters.
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (9.4)</h3>
+        <ol>
+            <li>**Code Question:** If a user runs `$ python generator.py 100`, what will be the value of `len(sys.argv)` inside the script?</li>
+            <li>**Conceptual Question:** Why is it necessary to check the length of `sys.argv` before attempting to access `sys.argv[1]`?</li>
+            <li>**Coding Task:** Write a Python script snippet that reads the second argument passed on the command line and converts it to all uppercase, printing the result. (Assume the second argument exists).</li>
+        </ol>
+    </article>
+
+    ---
+
+    <article id="py-decorators" class="concept">
+        <div class="breadcrumb">Track 2 · Level 9 · 9.5</div>
+        <h2>🔗 Decorators & Higher-Order Functions (HOFs)</h2>
+        <p class="tagline">Decorators provide a clean, syntactic way to wrap functions, modifying or enhancing their behavior without changing their source code.</p>
+        
+
+        <div class="badge-row">
+            <span class="badge">Function Wrapper</span>
+            <span class="badge">Syntactic Sugar</span>
+            <span class="badge">`@` Symbol</span>
+        </div>
+
+        ---
+
+        <h3>Higher-Order Functions (HOFs)</h3>
+        <p>
+            A **Higher-Order Function (HOF)** is a function that does one or both of the following:
+        </p>
+        <ol>
+            <li>Takes one or more functions as arguments.</li>
+            <li>Returns a function as its result.</li>
+        </ol>
+        <p>Decorators are a common use case of HOFs and nested functions.</p>
+
+        <h3>Decorators: The `@` Syntax</h3>
+        <p>
+            A **decorator** is a function that wraps another function to extend its behavior. The `@decorator_name` syntax placed immediately before a function definition is just "syntactic sugar" for calling the wrapper function and reassigning the original function name to the wrapped version.
+        </p>
+
+        <h4>Python Code Example: Logging Function Calls</h4>
+        <pre><code>
+# 1. The Decorator Function (The HOF)
+def log_calls(original_function):
+    # Inner function that replaces the original
+    def wrapper(*args, **kwargs):
+        print(f"--- Calling {original_function.__name__}...")
+        result = original_function(*args, **kwargs)
+        print(f"--- Finished {original_function.__name__}.")
+        return result
+    return wrapper
+
+# 2. Applying the decorator
+@log_calls
+def calculate_sum(a, b):
+    return a + b
+
+# When called, calculate_sum is now the 'wrapper' function
+calculate_sum(5, 3) 
+# Output: --- Calling calculate_sum...
+#         --- Finished calculate_sum.
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-world Application: Web Frameworks (Flask/Django)</strong><br />
+            <p>
+                In web development, decorators are used to secure endpoints:
+                <pre><code>
+@app.route('/')
+@requires_login # Decorator checks user status before running view function
+def home_page():
+    return "Welcome, logged in user!"
+                </code></pre>
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (9.5)</h3>
+        <ol>
+            <li>**Conceptual Question:** A decorator *always* returns what type of object? (Hint: See the HOF definition).</li>
+            <li>**Code Question:** Write a decorator named `show_stars` that wraps a function and prints five asterisks (`*****`) before and after the function's output.</li>
+            <li>**Real-life Question:** How would a decorator be useful for timing how long a complex calculation function takes to run?</li>
+        </ol>
+    </article>
+
+    ---
+
+    <article id="py-type-hint" class="concept">
+        <div class="breadcrumb">Track 2 · Level 9 · 9.6</div>
+        <h2>📝 Type Hinting</h2>
+        <p class="tagline">Type hints add optional metadata to variables, functions, and classes to indicate expected data types, enhancing code clarity and enabling static analysis.</p>
+
+        <div class="badge-row">
+            <span class="badge">Optional Typing</span>
+            <span class="badge">Readability</span>
+            <span class="badge">Static Checkers</span>
+        </div>
+
+        ---
+
+        <h3>Purpose of Type Hints</h3>
+        <p>
+            Python remains a dynamically typed language (it doesn't enforce types at runtime). Type hints are primarily used for:
+        </p>
+        <ul>
+            <li>**Documentation:** Making code more readable for other developers (and your future self).</li>
+            <li>**Tooling:** Enabling **static type checkers** (like Mypy or Pyright) to find potential bugs before the code is even run.</li>
+            <li>**IntelliSense/Autocompletion:** Improving code completion in modern IDEs.</li>
+        </ul>
+
+        <h4>Type Hint Syntax:</h4>
+        <p>The syntax uses colons (`:`) after parameters and an arrow (`->`) before the return type.</p>
+
+        <h4>Python Code Example: Hinting and Complex Types</h4>
+        <pre><code>
+from typing import List, Dict, Optional # Required for complex types
+
+# Hinting simple types
+def add(a: int, b: int) -> int:
+    return a + b
+
+# Hinting complex types (a list of strings)
+def greet_all(names: List[str]) -> None:
+    for name in names:
+        print(f"Hello, {name}")
+
+# Optional type hint (variable may be int or None)
+student_id: Optional[int] = None
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-life Application: Large Codebases</strong><br />
+            <p>
+                In a large codebase with thousands of functions, type hints are essential. Without them, it's impossible to know whether a function expects a `string`, a `list`, or a specific custom `Class` without reading its entire source code. Type hints establish clear expectations (contracts) between functions.
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (9.6)</h3>
+        <ol>
+            <li>**Conceptual Question:** If a function specifies that its argument `age` must be an `int` via type hinting, what happens at runtime if a user passes a string `"twenty"`?</li>
+            <li>**Code Question:** Write a function signature `get_max_score` that takes a dictionary where keys are strings and values are floats, and returns a float. Use type hinting.</li>
+            <li>**Real-life Question:** Why are external tools like Mypy necessary for type checking, even though Python supports type hinting natively?</li>
+        </ol>
+    </article>
+
+    ---
+
+    <article id="py-context" class="concept">
+        <div class="breadcrumb">Track 2 · Level 9 · 9.7</div>
+        <h2>⏳ Context Managers (`with` Statement)</h2>
+        <p class="tagline">Context managers guarantee that specific setup code runs before a block of code and specific cleanup code runs afterward, even if errors occur.</p>
+        
+
+        <div class="badge-row">
+            <span class="badge">Guaranteed Cleanup</span>
+            <span class="badge">Resource Management</span>
+            <span class="badge">`__enter__`/`__exit__`</span>
+        </div>
+
+        ---
+
+        <h3>The `with` Statement</h3>
+        <p>
+            The `with` statement simplifies common resource management patterns, such as file handling or locking network connections.
+        </p>
+        
+        <h4>How it Works:</h4>
+        <ol>
+            <li>When the `with` statement is entered, the context manager's special method, **`__enter__`**, is executed (the setup code).</li>
+            <li>The code block inside the `with` statement is executed.</li>
+            <li>When the block is exited (normally or due to an exception), the **`__exit__`** method is *guaranteed* to be executed (the cleanup code).</li>
+        </ol>
+
+        <h4>Python Code Example: File Handling</h4>
+        <pre><code>
+# The classic example: ensures the file is closed automatically
+with open("data.txt", "w") as f:
+    f.write("Writing data safely.")
+    # File is open here
+# File is guaranteed to be closed here, even if f.write fails
+
+# Traditional approach (requires manual cleanup)
+# f = open("data.txt", "w")
+# try:
+#     f.write("...")
+# finally:
+#     f.close() 
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-life Application: Database Connections</strong><br />
+            <p>
+                Database connections are expensive resources. Using a context manager ensures that after a transaction is complete (or fails), the connection is always safely closed and returned to the pool, preventing resource exhaustion.
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (9.7)</h3>
+        <ol>
+            <li>**Code Question:** Explain which magic method is responsible for running the **cleanup** code when the `with` block is exited.</li>
+            <li>**Conceptual Question:** Why is the `with` statement preferred for opening files compared to the standard `open()` function without explicit `close()`?</li>
+            <li>**Coding Task:** Write a pseudocode structure for a custom context manager called `Timer` that prints "Starting process..." in its `__enter__` method and prints "Process finished." in its `__exit__` method.</li>
+        </ol>
+    </article>
+
+    ---
+
+    <article id="py-venv" class="concept">
+        <div class="breadcrumb">Track 2 · Level 9 · 9.8</div>
+        <h2>隔离 Virtual Environments</h2>
+        <p class="tagline">Virtual Environments (venvs) create isolated Python installations for specific projects, preventing dependency conflicts.</p>
+
+        <div class="badge-row">
+            <span class="badge">Isolation</span>
+            <span class="badge">Dependency Management</span>
+            <span class="badge">Reproducibility</span>
+        </div>
+
+        ---
+
+        <h3>The Problem of Global Dependencies</h3>
+        <p>
+            If you work on two projects: Project A needs library `requests` version 1.0, and Project B needs `requests` version 2.0. If both are installed globally, one project will break.
+        </p>
+
+        <h3>The Solution: Virtual Environments</h3>
+        <p>
+            A **Virtual Environment (venv)** is a directory that contains a complete, isolated copy of the Python interpreter, standard libraries, and any packages you install for that *specific project*.
+        </p>
+        <ul>
+            <li>**Isolation:** Packages installed in one venv are completely separate from other venvs or the global Python installation.</li>
+            <li>**Reproducibility:** When you share your project, you share its `requirements.txt` file (see 6.4), allowing anyone to instantly recreate your exact working environment.</li>
+        </ul>
+
+        <h4>Terminal Command Examples: Setup and Activation</h4>
+        <pre><code>
+# 1. Create the environment (named 'venv')
+python3 -m venv venv
+
+# 2. Activate the environment (must be done before installing packages)
+# On Linux/macOS:
+source venv/bin/activate 
+
+# On Windows (Command Prompt):
+venv\Scripts\activate 
+
+# 3. Install packages (these only go into the 'venv' folder)
+(venv) $ pip install requests pandas
+
+# 4. Deactivate when done
+(venv) $ deactivate 
+        </code></pre>
+
+        <div class="example-box">
+            <strong>Real-life Application: Project Collaboration</strong><br />
+            <p>
+                A development team uses venvs to ensure that when a new member joins, or a project is deployed to a server, there is zero risk of "dependency hell." The exact set of libraries needed is guaranteed to be present and correctly versioned.
+            </p>
+        </div>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (9.8)</h3>
+        <ol>
+            <li>**Conceptual Question:** If you install the `requests` library while your virtual environment is **active**, and then you **deactivate** it, can you still import `requests` from your global Python shell? Why or why not?</li>
+            <li>**Code Question:** What is the terminal command used to exit or switch off an active virtual environment?</li>
+            <li>**Real-life Question:** How does using a virtual environment save disk space compared to installing all required libraries for all projects directly into the global Python installation?</li>
+        </ol>
+    </article>
+    <article id="proj-dragons" class="concept">
+        <div class="breadcrumb">Track 2 · Level 10 · 10.1</div>
+        <h2>🐉 Course Project: Dragons vs Terminators 🤖</h2>
+        <p class="tagline">A console-based, turn-based combat simulation demonstrating the five pillars of OOP in a structured, modular Python environment.</p>
+
+        <div class="badge-row">
+            <span class="badge">OOP Application</span>
+            <span class="badge">Modular Design</span>
+            <span class="badge">Inheritance</span>
+            <span class="badge">Polymorphism</span>
+        </div>
+
+        ---
+
+        <h3>Project Goal and Structure 🏗️</h3>
+        <p>
+            The goal is to model two opposing forces (`Dragon` and `Terminator`) that inherit a common base class (`Combatant`). The core logic handles the turn sequence, damage application, and status tracking until one team is entirely defeated.
+        </p>
+        <p>
+            To ensure **modularity** (Level 6), the project is split into three files:
+        </p>
+        <ul>
+            <li>**`character.py`**: Defines the **Abstract Base Class** (`Combatant`).</li>
+            <li>**`game_models.py`**: Defines the concrete, specialized classes (`Dragon`, `Terminator`).</li>
+            <li>**`main_game.py`**: Contains the game loop, initialization, and primary logic.</li>
+        </ul>
+
+        ---
+
+        <h3>Detailed Step 1: The Abstract Contract (`character.py`)</h3>
+        <p>
+            This file ensures **Abstraction** by forcing all combatants to implement common methods like `attack` and `special_move`.
+        </p>
+        <pre><code>
+# character.py
+from abc import ABC, abstractmethod
+
+class Combatant(ABC):
+    def __init__(self, name, health, damage):
+        self.name = name
+        self.max_health = health
+        self.health = health
+        self.damage = damage
+        self.is_alive = True
+
+    # Abstract Method: Must be implemented by children
+    @abstractmethod
+    def attack(self, target):
+        pass
+    
+    # Abstract Method: Must be implemented by children
+    @abstractmethod
+    def special_move(self, target):
+        pass
+        
+    # Encapsulated Method: Controlled way to change state
+    def take_damage(self, amount):
+        self.health -= amount
+        if self.health <= 0:
+            self.health = 0
+            self.is_alive = False
+            return f"{self.name} has been defeated!"
+        return f"{self.name} took {amount} damage."
+
+    # Magic Method for printing object status
+    def __str__(self):
+        return f"[{'ALIVE' if self.is_alive else 'DEAD'}] {self.name} | HP: {self.health}"
+        </code></pre>
+
+        ---
+
+        <h3>Detailed Step 2: Concrete Models (`game_models.py`)</h3>
+        <p>
+            This file uses **Inheritance** (inherits from `Combatant`) and **Polymorphism** (implements unique logic for shared methods).
+        </p>
+        <pre><code>
+# game_models.py
+import random
+from character import Combatant
+
+class Dragon(Combatant):
+    def __init__(self, name):
+        # Call Parent Constructor (Inheritance)
+        super().__init__(name=name, health=150, damage=25) 
+        self.fire_charge = 0
+    
+    # Polymorphic Implementation 1: Unique Attack
+    def attack(self, target):
+        damage_dealt = self.damage + random.randint(0, 5)
+        target.take_damage(damage_dealt)
+        self.fire_charge += 1
+        return f"🔥 Dragon {self.name} strikes for {damage_dealt} damage."
+        
+    # Polymorphic Implementation 2: Unique Special Move (Damage)
+    def special_move(self, target):
+        if self.fire_charge >= 3:
+            damage_dealt = self.damage * 3
+            target.take_damage(damage_dealt)
+            self.fire_charge = 0
+            return f"💥 Dragon {self.name} unleashes BLAZING FIRE for {damage_dealt} damage!"
+        return self.attack(target) # Fallback to normal attack
+
+class Terminator(Combatant):
+    def __init__(self, name):
+        # Call Parent Constructor (Inheritance)
+        super().__init__(name=name, health=120, damage=30)
+        self.armor = 10
+        
+    # Polymorphic Implementation 1: Unique Attack
+    def attack(self, target):
+        damage_dealt = self.damage
+        target.take_damage(damage_dealt)
+        return f"🔫 Terminator {self.name} fires a plasma shot for {damage_dealt} damage."
+        
+    # Polymorphic Implementation 2: Unique Special Move (Heal)
+    def special_move(self, target=None):
+        heal_amount = self.damage + self.armor * 2
+        self.health = min(self.max_health, self.health + heal_amount)
+        return f"⚙️ Terminator {self.name} repairs itself, restoring {heal_amount} health. HP: {self.health}"
+        </code></pre>
+
+        ---
+
+        <h3>Detailed Step 3: The Game Loop (`main_game.py`)</h3>
+        <p>
+            This file orchestrates the battle, creating objects and running the core simulation loop.
+        </p>
+        <pre><code>
+# main_game.py
+import random
+import time
+from game_models import Dragon, Terminator
+
+def run_battle(dragons, terminators):
+    all_combatants = dragons + terminators
+    round_num = 1
+    
+    # Main loop condition: continues as long as both teams have alive members
+    while any(d.is_alive for d in dragons) and any(t.is_alive for t in terminators):
+        print(f"\n======== ROUND {round_num} ========")
+        random.shuffle(all_combatants) # Random turn order
+
+        for attacker in all_combatants:
+            if not attacker.is_alive:
+                continue # Skip if defeated
+
+            defenders = terminators if isinstance(attacker, Dragon) else dragons
+            
+            # Filter targets that are still alive
+            targets = [d for d in defenders if d.is_alive]
+            
+            if not targets:
+                break # Game over for this team
+
+            target = random.choice(targets)
+            
+            # Simple AI: 30% chance for special move
+            ability = attacker.special_move if random.random() &lt; 0.3 else attacker.attack
+            
+            # Execute move
+            print(f"-> {attacker.name} attacks {target.name}:", end=" ")
+            print(ability(target))
+            time.sleep(0.3) 
+
+        round_num += 1
+
+    # End Game Summary
+    print("\n\n=============== BATTLE RESULT ===============")
+    if any(d.is_alive for d in dragons):
+        print("🎉 THE DRAGONS HAVE WON! 🎉")
+    elif any(t.is_alive for t in terminators):
+        print("💀 THE TERMINATORS HAVE WON! 💀")
+    else:
+        print("A devastating draw! All combatants eliminated.")
+
+
+if __name__ == "__main__":
+    # 1. Instantiate the teams (3 Dragons, 4 Terminators)
+    dragons = [Dragon(f"D-{i+1}") for i in range(3)]
+    terminators = [Terminator(f"T-{i+1}") for i in range(4)]
+    
+    # 2. Start the simulation
+    run_battle(dragons, terminators)
+        </code></pre>
+
+        ---
+
+        <h3>Execution and Key Learnings 🚀</h3>
+        <p>
+            To run this project, save the three code blocks above into their respective files (`character.py`, `game_models.py`, `main_game.py`) in the same folder, and execute from your terminal:
+        </p>
+        <pre><code>
+$ python main_game.py
+        </code></pre>
+
+        <h4>Project Takeaways:</h4>
+        <ul>
+            <li>**Modularity:** You cannot run `game_models.py` alone; it depends on `character.py`. This forces clean import management.</li>
+            <li>**Polymorphism in Loop:** The `run_battle` function treats both Dragons and Terminators simply as `Combatant` objects. The line `ability(target)` works whether `ability` points to the Dragon's fire attack or the Terminator's healing move.</li>
+            <li>**Encapsulation:** The internal health management is hidden within `take_damage()`. The `main_game.py` file doesn't need to manually check `if health &lt;= 0`.</li>
+        </ul>
+
+        ---
+
+        <h3>❓ Test Your Knowledge (10.1)</h3>
+        <ol>
+            <li>**OOP Pillar:** Identify where **Polymorphism** occurs in `main_game.py` and explain why it's more efficient than writing separate loops for Dragon attacks and Terminator attacks.</li>
+            <li>**Coding Task:** Modify the `take_damage` method in `character.py` to ensure that a Terminator's armor reduces incoming damage by a flat 10 points (you'll need to pass the attacker's type). (Hint: You can use `isinstance()` inside `take_damage`).</li>
+            <li>**Design Question:** If you wanted to add a new class, `Mage`, which method definitions would you be **forced** to include in the `Mage` class due to the design of the `Combatant` Abstract Base Class?</li>
+        </ol>
+    </article>
+    </main>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.nav-btn');
+    const concepts = document.querySelectorAll('.concept');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // set active button
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // show matching concept
+        const targetId = btn.getAttribute('data-target');
+        concepts.forEach(c => {
+          c.classList.toggle('active', c.id === targetId);
+        });
+
+        // scroll to top of content
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
